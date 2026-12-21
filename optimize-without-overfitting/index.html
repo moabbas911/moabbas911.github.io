@@ -6,16 +6,27 @@
 <title>How to optimize a Pine Script strategy without overfitting it | Trading Strategy Optimizer</title>
 <meta name="description" content="Most TradingView strategy optimization produces a curve-fit. How to search Pine Script inputs efficiently and check the winner with a plateau test, Monte Carlo and an out-of-sample test before you trust it.">
 <link rel="canonical" href="https://moabbas911.github.io/optimize-without-overfitting/">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/optimize-without-overfitting/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/optimize-without-overfitting">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/optimize-without-overfitting">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/optimize-without-overfitting">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/optimize-without-overfitting">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/optimize-without-overfitting">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/optimize-without-overfitting">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/optimize-without-overfitting/">
 <link rel="icon" href="/assets/logo.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to optimize a Pine Script strategy without overfitting it">
 <meta property="og:description" content="The four checks that separate a real edge from a lucky backtest.">
 <meta property="og:url" content="https://moabbas911.github.io/optimize-without-overfitting/">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://moabbas911.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"How to optimize a Pine Script strategy without overfitting it","datePublished":"2026-12-21","author":{"@type":"Organization","name":"Ai.Contento"},"publisher":{"@type":"Organization","name":"Ai.Contento"},"mainEntityOfPage":"https://moabbas911.github.io/optimize-without-overfitting/"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/"}
 </script>
 </head>
 <body>
@@ -24,9 +35,11 @@
   <nav>
     <a href="/#how">How it works</a>
     <a href="/#plans">Free &amp; Pro</a>
+    <details class="lang"><summary title="Language" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>EN</span></summary><div class="menu"><a href="/optimize-without-overfitting/" hreflang="en" lang="en" aria-current="page">English</a><a href="/fr/optimize-without-overfitting" hreflang="fr" lang="fr">Français</a><a href="/de/optimize-without-overfitting" hreflang="de" lang="de">Deutsch</a><a href="/es/optimize-without-overfitting" hreflang="es" lang="es">Español</a><a href="/pt/optimize-without-overfitting" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/optimize-without-overfitting" hreflang="it" lang="it">Italiano</a><a href="/tr/optimize-without-overfitting" hreflang="tr" lang="tr">Türkçe</a></div></details>
     <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=nav">Add to Chrome</a>
   </nav>
 </div></header>
+
 <main class="article">
   <p class="eyebrow">Guide</p>
   <h1>How to optimize a Pine Script strategy without overfitting it</h1>
@@ -109,9 +122,15 @@
 <p><em>A note on tools and rules:</em> TradingView's own rules say that optimizing strategies through external software, scripts, bots and extensions is not allowed, and that it can suspend accounts for it. Any extension that automates backtests — including the one linked here — carries that risk to your TradingView account, so weigh it and read the tool's own warning before you run it. Nothing here is financial advice. Backtested results are historical and do not predict future performance.</p>
 <p><em>The <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a> is free to install and does everything in steps 1–7 on the strategy already on your chart.</em></p>
 </main>
+
 <footer><div class="wrap">
   <div>© 2026 Ai.Contento · Not affiliated with TradingView Inc. · Not financial advice.</div>
   <div><a href="/">Home</a> · <a href="/start/">Quick start</a> · <a href="/privacy/">Privacy</a></div>
 </div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
 </body>
 </html>
