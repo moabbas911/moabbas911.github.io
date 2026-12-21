@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida rapida — Trading Strategy Optimizer per TradingView</title>
+<meta name="description" content="La tua prima ottimizzazione con l’estensione per Chrome Trading Strategy Optimizer per TradingView, in quattro passaggi.">
+<link rel="canonical" href="https://moabbas911.github.io/it/start">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/start/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/start">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/start">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/start">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/start">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/start">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/start">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/start/">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/it/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>per TradingView</small></span></a>
+  <nav>
+    <a href="/it/optimize-without-overfitting">Guida</a>
+    <a href="/it/#faq">Domande</a>
+    <details class="lang"><summary title="Lingua" aria-label="Lingua"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>IT</span></summary><div class="menu"><a href="/start/" hreflang="en" lang="en">English</a><a href="/fr/start" hreflang="fr" lang="fr">Français</a><a href="/de/start" hreflang="de" lang="de">Deutsch</a><a href="/es/start" hreflang="es" lang="es">Español</a><a href="/pt/start" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/start" hreflang="it" lang="it" aria-current="page">Italiano</a><a href="/tr/start" hreflang="tr" lang="tr">Türkçe</a></div></details>
+    <a class="btn small" href="https://www.tradingview.com/chart/">Apri TradingView</a>
+  </nav>
+</div></header>
+
+<main class="article">
+  <p class="eyebrow">Installata — grazie</p>
+  <h1>La tua prima ottimizzazione in quattro passaggi</h1>
+  <p class="meta">Servono circa due minuti. Sul tuo grafico non cambia nulla finché non premi Applica.</p>
+
+  <div class="note"><b>Il passaggio che quasi tutti dimenticano:</b> se avevi già una scheda TradingView aperta, <b>ricaricala</b>. Chrome aggiunge un’estensione solo alle pagine caricate dopo l’installazione, quindi una scheda vecchia non mostrerà il pannello.</div>
+
+  <h2>1. Apri un grafico con una strategia</h2>
+  <p>Apri <a href="https://www.tradingview.com/chart/">un grafico TradingView</a> e aggiungi una <strong>strategia</strong> — il tuo script Pine o uno pubblico (ad esempio cerca «Supertrend Strategy» in Indicatori). Deve essere una strategia, non un indicatore: la scheda Tester di strategia in basso deve mostrare risultati.</p>
+
+  <h2>2. Apri il pannello</h2>
+  <p>Fai clic sul pulsante <strong>Optimizer</strong> in basso a destra del grafico, oppure sull’icona dell’estensione nella barra degli strumenti di Chrome (fissala dal menu a forma di puzzle per averla sempre lì). Il pannello rileva la strategia sul grafico. Se dice che non ce n’è nessuna, premi <strong>⟳</strong> nella sua intestazione.</p>
+
+  <p>Il pannello segue la lingua di TradingView. Per sceglierne un’altra: <strong>Piano → Lingua</strong>.</p>
+
+  <h2>3. Scegli cosa ottimizzare</h2>
+  <ul>
+    <li><strong>Ottimizza per:</strong> lascia <em>Punteggio di qualità</em> per iniziare — bilancia il rendimento con il drawdown e con quanto il risultato è credibile. Non ottimizzare mai il profitto netto puro.</li>
+    <li><strong>Parametri:</strong> spunta due o tre input che contano (lunghezze, soglie, distanze dello stop) e tieni intervalli e passi realistici.</li>
+    <li><strong>Filtri:</strong> aggiungi «Operazioni totali ≥ 30» così i colpi di fortuna su campioni piccoli non possono vincere.</li>
+    <li><strong>Metodo:</strong> tieni <em>TPE bayesiano</em>; è quello che richiede meno backtest per arrivare a una buona risposta.</li>
+  </ul>
+
+  <h2>4. Avvia, poi leggi il verdetto</h2>
+  <p>Premi <strong>Avvia ottimizzazione</strong>. Alla fine, la scheda in cima a Risultati mostra le impostazioni consigliate e un verdetto in parole semplici. Premi <strong>Applica al grafico</strong> per provarle e <strong>Ripristina originale</strong> per annullare. Un buon risultato merita un test in tempo reale su un conto demo — non ancora denaro vero.</p>
+
+  <div class="cta-box">
+    <h3>Vuoi i controlli di overfitting e i backtest in parallelo?</h3>
+    <p>Pro aggiunge la verifica di plateau, Monte Carlo, il test fuori campione, cicli illimitati e più backtest insieme. Inizia con una prova gratuita di 7 giorni — annulla prima della fine e non paghi nulla.</p>
+    <a class="btn" href="https://pharaohsphinx24.gumroad.com/l/optimizer">Inizia la prova gratuita</a>
+  </div>
+
+  <h2>Prima di avviarlo</h2>
+  <p>Le regole di TradingView dicono che ottimizzare tramite software, script, bot ed estensioni esterni non è consentito, e TradingView può sospendere gli account per questo (<a href="https://www.tradingview.com/support/solutions/43000674726-why-is-my-account-banned-due-to-suspicious-activity/" rel="noopener">articolo di assistenza di TradingView</a>). Usare questa estensione comporta quel rischio per il tuo account, quindi valutalo prima.</p>
+
+  <hr>
+  <p>Alle prime armi con l’ottimizzazione? Leggi <a href="/it/optimize-without-overfitting">Come ottimizzare una strategia Pine Script senza overfitting</a> — i quattro controlli che separano un vantaggio reale da un backtest fortunato.</p>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Non affiliato a TradingView Inc. · Non è una consulenza finanziaria.</div>
+  <div><a href="/it/">Home</a> · <a href="/privacy/it">Privacy</a></div>
+</div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come ottimizzare una strategia Pine Script senza overfitting | Trading Strategy Optimizer</title>
+<meta name="description" content="La maggior parte delle ottimizzazioni di strategie su TradingView produce overfitting. Come esplorare in modo efficiente gli input di Pine Script e verificare il vincitore con un test di plateau, Monte Carlo e un test fuori campione prima di fidarti.">
+<link rel="canonical" href="https://moabbas911.github.io/it/optimize-without-overfitting">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/optimize-without-overfitting/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/optimize-without-overfitting">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/optimize-without-overfitting">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/optimize-without-overfitting">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/optimize-without-overfitting">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/optimize-without-overfitting">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/optimize-without-overfitting">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/optimize-without-overfitting/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Come ottimizzare una strategia Pine Script senza overfitting">
+<meta property="og:description" content="I quattro controlli che separano un vantaggio reale da un backtest fortunato.">
+<meta property="og:url" content="https://moabbas911.github.io/it/optimize-without-overfitting">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://moabbas911.github.io/assets/og-it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Come ottimizzare una strategia Pine Script senza overfitting", "inLanguage": "it", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/it/optimize-without-overfitting"}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/it/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>per TradingView</small></span></a>
+  <nav>
+    <a href="/it/#how">Come funziona</a>
+    <a href="/it/#plans">Gratis e Pro</a>
+    <details class="lang"><summary title="Lingua" aria-label="Lingua"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>IT</span></summary><div class="menu"><a href="/optimize-without-overfitting/" hreflang="en" lang="en">English</a><a href="/fr/optimize-without-overfitting" hreflang="fr" lang="fr">Français</a><a href="/de/optimize-without-overfitting" hreflang="de" lang="de">Deutsch</a><a href="/es/optimize-without-overfitting" hreflang="es" lang="es">Español</a><a href="/pt/optimize-without-overfitting" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/optimize-without-overfitting" hreflang="it" lang="it" aria-current="page">Italiano</a><a href="/tr/optimize-without-overfitting" hreflang="tr" lang="tr">Türkçe</a></div></details>
+    <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=it&amp;utm_source=site&amp;utm_medium=nav">Aggiungi a Chrome</a>
+  </nav>
+</div></header>
+
+<main class="article">
+  <p class="eyebrow">Guida</p>
+  <h1>Come ottimizzare una strategia Pine Script senza overfitting</h1>
+  <p class="meta">Ai.Contento · 21 dicembre 2026 · 7 minuti di lettura</p>
+<p>La maggior parte di chi «ottimizza» una strategia su TradingView finisce con una strategia peggiore. Apre le impostazioni della strategia, prova una lunghezza di 14, poi 15, poi 20, guarda salire il profitto netto e si ferma sul numero che sembra migliore. In realtà ha trovato l’unica impostazione che si adatta al rumore di quel preciso tratto di storico. Applicata in avanti, crolla.</p>
+<p>È il modo più comune in cui i trader sistematici privati perdono denaro con una strategia che «aveva un backtest fantastico». Questa guida spiega come farlo bene: esplorare lo spazio dei parametri in modo efficiente e — la parte che quasi tutti saltano — verificare che il vincitore sia reale prima di fidarsi.</p>
+<p>Gli esempi usano <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=it&amp;utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer per TradingView</a>, un’estensione gratuita per Chrome, perché automatizza entrambe le metà. Ma le idee valgono con qualsiasi strumento, anche a mano.</p>
+<h2>Che cos’è davvero l’overfitting</h2>
+<p>Una strategia ha dei parametri — la lunghezza di una EMA veloce, di una EMA lenta, una distanza dello stop, una soglia RSI. Ogni combinazione produce un backtest diverso. Quando provi centinaia o migliaia di combinazioni e tieni la migliore, stai facendo moltissimi tentativi su un unico insieme di dati. Alcune combinazioni sembreranno eccellenti per pura fortuna, così come, lanciando abbastanza monete, una uscirà testa dieci volte di fila.</p>
+<p>Più combinazioni provi, più è certo che ne troverai una fortunata. Ecco il paradosso crudele: <strong>più ottimizzi a fondo, più il tuo risultato tende a essere in overfitting</strong> — a meno che tu non ti difenda attivamente.</p>
+<p>Segnali che un risultato è in overfitting:</p>
+<ul>
+<li>È un <strong>picco</strong>, non un plateau. La lunghezza 17 guadagna; 16 e 18 perdono. I vantaggi reali sono ampi — anche le impostazioni vicine dovrebbero funzionare, perché i mercati non sanno che hai scelto esattamente 17.</li>
+<li>Si basa su <strong>pochissime operazioni</strong>. Tre operazioni ottime in cinque anni non sono una strategia; sono un aneddoto.</li>
+<li>Il profitto è <strong>concentrato</strong> in un tratto fortunato ed è piatto o negativo altrove.</li>
+<li>Crolla su <strong>dati che la ricerca non ha mai visto</strong>.</li>
+</ul>
+<p>Tutto ciò che segue serve a individuare queste quattro cose.</p>
+<h2>Passaggio 1 — Scegli un solo obiettivo, e che sia buono</h2>
+<p>Prima di cercare, decidi cosa significa «migliore». Il solo profitto netto è la scelta peggiore possibile: premia rischi enormi, drawdown enormi e premia l’overfitting.</p>
+<p>Gli obiettivi migliori bilanciano il rendimento con il rischio e con quanto il risultato è credibile:</p>
+<ul>
+<li>Il <strong>rendimento per unità di drawdown</strong> (CAGR / drawdown massimo, a volte detto MAR) è una buona scelta predefinita.</li>
+<li>Meglio ancora, correggilo per quanto è dritta la curva del capitale, quanto è costante nel tempo e su quante operazioni si basa. Una strategia che ha guadagnato in modo regolare su 200 operazioni merita di stare sopra una che ha guadagnato lo stesso in tre picchi fortunati.</li>
+</ul>
+<p>Il «Punteggio di qualità» predefinito dell’Optimizer fa esattamente questo, ma il principio conta più dello strumento: <strong>non ottimizzare mai il profitto grezzo.</strong></p>
+<p>Imposta anche un <strong>filtro sul numero minimo di operazioni</strong> rigido (diciamo 30 o più). Non costa nulla ed elimina i colpi di fortuna su campioni piccoli prima che possano vincere.</p>
+<h2>Passaggio 2 — Cerca con intelligenza, non in modo esaustivo</h2>
+<p>Poniamo che tu abbia quattro parametri, ciascuno con 30 valori possibili. Sono 30 × 30 × 30 × 30 = 810.000 combinazioni. Provarle tutte («ricerca a griglia» o forza bruta) è senza speranza — a uno o due secondi per backtest, sono settimane di calcolo.</p>
+<p>Non ti servono tutte. Ti serve la zona buona. Due approcci migliori:</p>
+<ul>
+<li>La <strong>ricerca bayesiana (TPE)</strong> costruisce un modello di quali impostazioni tendono ad andare bene e concentra i backtest dove il risultato è probabile, invece di scandire alla cieca. Di solito arriva a una buona zona con una piccola frazione dei backtest che servirebbero con la forza bruta.</li>
+<li>La <strong>ricerca casuale</strong> è una base sorprendentemente solida e batte la griglia oltre due o tre parametri, perché non spreca tentativi tenendo fissi alcuni parametri.</li>
+</ul>
+<p>Qualunque sia il metodo, mantieni ragionevole lo spazio di ricerca. Usa intervalli e passi realistici — una lunghezza EMA di 10, 11, 12… non 10,0, 10,1, 10,2. Passi più fini moltiplicano solo i modi di adattarsi al rumore.</p>
+<h2>Passaggio 3 — Il passaggio che tutti saltano: un test fuori campione</h2>
+<p>È questo che separa un processo serio dal curve fitting. <strong>Tieni da parte la porzione più recente dei dati e non lasciare mai che la ricerca la veda.</strong></p>
+<p>In concreto: prendi il periodo di test, taglia (ad esempio) l’ultimo 25% e ottimizza solo sul primo 75%. Poi prendi le impostazioni vincenti ed eseguile una sola volta su quel 25% tenuto da parte. La ricerca non l’ha mai toccato, quindi è la cosa più vicina al «futuro» senza dover aspettare.</p>
+<ul>
+<li>Se la strategia regge sul tratto tenuto da parte — fattore di profitto simile, ancora in utile — hai una prova concreta.</li>
+<li>Se crolla su dati su cui non è stata adattata, hai fatto overfitting. Si torna al tavolo da disegno.</li>
+</ul>
+<p>Una versione più robusta della stessa idea è l’<strong>analisi walk-forward</strong>: ottimizzare su una finestra, testare sulla successiva, avanzare e ripetere. È più lavoro, ma è lo standard di riferimento.</p>
+<p>Nell’Optimizer è l’opzione «Test fuori campione»: valuta ogni candidato solo sulla parte nel campione e mostra il risultato di ciascuno sulla parte tenuta da parte, così vedi a colpo d’occhio se la classifica regge il confronto con dati mai visti. A mano la disciplina è la stessa — non regolare mai nulla guardando il tratto tenuto da parte, nemmeno una volta, altrimenti smette di esserlo.</p>
+<div class="cta-box">
+  <h3>Fai i passaggi 1–7 sulla strategia già presente sul tuo grafico</h3>
+  <p>Trading Strategy Optimizer è un’estensione gratuita per Chrome per TradingView: ricerca bayesiana, verifica di plateau, Monte Carlo e un test fuori campione, con un verdetto in parole semplici.</p>
+  <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=it&amp;utm_source=site&amp;utm_medium=guide-box">Aggiungi a Chrome — è gratis</a>
+</div>
+<h2>Passaggio 4 — Metti alla prova il vincitore</h2>
+<p>Un singolo backtest è un solo percorso nella storia. Due controlli economici ti dicono quanto del risultato è fortuna:</p>
+<ul>
+<li><strong>Verifica di plateau.</strong> Riesegui i vicini immediati del vincitore (16 e 18 attorno a un 17 vincente, e così via). Se vanno bene anche loro, sei su un plateau — buon segno. Se il vincitore è un picco isolato circondato da perdenti, è quasi certamente un caso fortunato. È il controllo di robustezza più importante e il più facile da fare a mano.</li>
+<li><strong>Monte Carlo.</strong> Rimescola l’ordine delle operazioni della strategia migliaia di volte e guarda la gamma dei risultati. Se la maggior parte dei rimescolamenti resta in utile e i drawdown restano sopportabili, il risultato non dipende da una sequenza fortunata. Se una quota rilevante dei rimescolamenti salta, la curva del capitale che hai visto era l’estrazione buona.</li>
+</ul>
+<p>L’Optimizer fa entrambi a partire dall’elenco delle operazioni, senza backtest aggiuntivi, ma una verifica di plateau a mano richiede cinque minuti e vale la pena ogni volta.</p>
+<h2>Passaggio 5 — Leggi il verdetto con onestà</h2>
+<p>Metti insieme i controlli:</p>
+<ul>
+<li>Operazioni sufficienti? ✓</li>
+<li>Anche i vicini funzionano (plateau, non picco)? ✓</li>
+<li>Resiste al rimescolamento Monte Carlo? ✓</li>
+<li>Regge sui dati tenuti da parte? ✓</li>
+</ul>
+<p>Solo un risultato che li supera tutti e quattro merita di andare avanti. E anche allora, il limite onesto di qualsiasi backtest è: <em>questo merita un test in tempo reale.</em> Non «questo è profittevole». Un backtest è un’ipotesi, non uno storico reale.</p>
+<p><strong>Il passo successivo a un’ottimizzazione pulita è sempre un test in tempo reale su un conto demo, non denaro vero.</strong> Chiunque — o qualsiasi strumento — ti dica che un backtest significa che sei pronto a fare trading con capitale reale ti sta vendendo qualcosa.</p>
+<h2>Una checklist veloce</h2>
+<ol>
+<li>Scegli un obiettivo corretto per il rischio (non il profitto netto). Imposta un filtro sul numero minimo di operazioni.</li>
+<li>Usa intervalli e passi realistici.</li>
+<li>Cerca con il metodo bayesiano o casuale, non con una griglia esaustiva.</li>
+<li>Tieni da parte il tratto più recente; non ottimizzare mai su di esso.</li>
+<li>Verifica il plateau attorno al vincitore.</li>
+<li>Passa l’ordine delle operazioni al Monte Carlo.</li>
+<li>Conferma che regge sul tratto tenuto da parte.</li>
+<li>Se supera tutto, testalo su un conto demo. Solo allora pensa al reale.</li>
+</ol>
+<p>Salta i passaggi 4–7 e non avrai una strategia — avrai una storia che ti ha raccontato il tuo backtest.</p>
+<hr />
+<p><em>Una nota su strumenti e regole:</em> le regole di TradingView dicono che ottimizzare le strategie tramite software, script, bot ed estensioni esterni non è consentito e che TradingView può sospendere gli account per questo. Qualsiasi estensione che automatizzi i backtest — compresa quella indicata qui — comporta quel rischio per il tuo account TradingView; valutalo e leggi l’avvertenza dello strumento prima di avviarlo. Niente qui è una consulenza finanziaria. I risultati dei backtest sono storici e non predicono i rendimenti futuri.</p>
+<p><em><a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=it&amp;utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer per TradingView</a> si installa gratis e fa tutto ciò che descrivono i passaggi 1–7 sulla strategia già presente sul tuo grafico.</em></p>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Non affiliato a TradingView Inc. · Non è una consulenza finanziaria.</div>
+  <div><a href="/it/">Home</a> · <a href="/it/start">Guida rapida</a> · <a href="/privacy/it">Privacy</a></div>
+</div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+</body>
+</html>
