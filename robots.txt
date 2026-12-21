@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /feedback/
+Sitemap: https://moabbas911.github.io/sitemap.xml

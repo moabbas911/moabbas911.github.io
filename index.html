@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Strategy Optimizer for TradingView — free Pine Script strategy optimizer</title>
+<meta name="description" content="Free Chrome extension that optimizes the inputs of any TradingView Pine strategy against every Strategy Tester metric — Bayesian search, parallel backtests, and overfitting checks before you trust a result.">
+<link rel="canonical" href="https://moabbas911.github.io/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trading Strategy Optimizer for TradingView">
+<meta property="og:description" content="Find better settings for your Pine strategy — and find out whether they are real. Free Chrome extension.">
+<meta property="og:url" content="https://moabbas911.github.io/">
+<meta property="og:image" content="https://moabbas911.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Trading Strategy Optimizer for TradingView",
+ "applicationCategory":"FinanceApplication","operatingSystem":"Chrome",
+ "description":"Chrome extension that optimizes the inputs of TradingView Pine strategies with Bayesian search, parallel backtests and overfitting checks.",
+ "url":"https://moabbas911.github.io/","downloadUrl":"https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon",
+ "publisher":{"@type":"Organization","name":"Ai.Contento"},
+ "offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},
+           {"@type":"Offer","name":"Pro (monthly)","price":"10.89","priceCurrency":"USD"},
+           {"@type":"Offer","name":"Pro (yearly)","price":"108.92","priceCurrency":"USD"}]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>for TradingView</small></span></a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#plans">Free &amp; Pro</a>
+    <a href="/optimize-without-overfitting/">Guide</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=nav">Add to Chrome</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Free Chrome extension · Pine Script strategies</p>
+    <h1>Find better settings for your strategy — and find out if they're real.</h1>
+    <p class="lead">Trading Strategy Optimizer runs backtests of the strategy already on your TradingView chart, searches its inputs for you, then checks the winner for overfitting before you trust it.</p>
+    <div class="cta">
+      <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=hero">Add to Chrome — it's free</a>
+      <a class="btn ghost" href="/optimize-without-overfitting/">Read the guide</a>
+    </div>
+    <p class="fine">No account, no sign-up. Pro has a 7-day free trial, then US$10.89 a month.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="shot"><img src="/assets/panel-results.jpg" width="1440" height="520" alt="The optimizer panel on a TradingView chart, showing the recommended settings and the plateau, Monte Carlo and held-out checks"></div>
+    <figcaption class="caption">The panel on a test chart with synthetic data — not a trading result.</figcaption>
+  </figure>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>From strategy to tested settings in four steps</h2>
+  <p class="sub">It works on the strategy you already have. Nothing changes on your chart until you press Apply.</p>
+  <ol class="steps">
+    <li><b>Open a chart with a strategy</b><span>Any Pine strategy that shows results in the Strategy Tester — your own or a public one.</span></li>
+    <li><b>Pick what "best" means</b><span>Any Strategy Tester metric, or the risk-adjusted Quality score. Add filters such as "at least 30 trades".</span></li>
+    <li><b>Choose the inputs to search</b><span>Tick the inputs, set ranges and steps. Bayesian search finds a good region in far fewer backtests than trying every combination.</span></li>
+    <li><b>Read the verdict</b><span>The recommended settings come with a plain-language check: plateau or spike, Monte Carlo, and how they did on data the search never saw.</span></li>
+  </ol>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Built to stop you trading a curve-fit</h2>
+  <p class="sub">The hard part of optimizing isn't finding the highest number. It's knowing whether that number will survive new data.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">∑</div><h3>Every Strategy Tester metric</h3><p>Rank by net profit, profit factor, Sharpe, drawdown, CAGR/drawdown, or a custom expression. Read straight from TradingView's own report.</p></div>
+    <div class="card"><div class="ic">B</div><h3>Bayesian search (TPE)</h3><p>Spends backtests where good settings are likely instead of scanning blindly. Six other methods, including brute force.</p></div>
+    <div class="card"><div class="ic">≈</div><h3>Plateau check</h3><p>Re-tests the winner's neighbours. A setting that only works at one exact value is flagged as a spike, not a strategy.</p></div>
+    <div class="card"><div class="ic">⟲</div><h3>Out-of-sample test</h3><p>Holds back the most recent part of the period, optimizes on the rest, then shows how every candidate did on the part it never saw.</p></div>
+    <div class="card"><div class="ic">≋</div><h3>Monte Carlo</h3><p>Reshuffles the trade order thousands of times to show the range of outcomes and drawdowns, not just the lucky path.</p></div>
+    <div class="card"><div class="ic">∥</div><h3>Parallel backtests</h3><p>Runs several backtests at once on copies of your strategy (about 1.9× faster on two), then removes them and restores your settings.</p></div>
+  </div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+  <h2>Free to use. Pro when you need more.</h2>
+  <p class="sub">The free version is a working optimizer, not a demo. Pro adds speed and the overfitting checks.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="price">US$0</div>
+      <ul>
+        <li>100 backtests per run, one at a time</li>
+        <li>Bayesian TPE, random and brute-force search</li>
+        <li>Every Strategy Tester metric as the objective</li>
+        <li>One results filter</li>
+        <li>Recommended settings with an early-vs-late consistency check</li>
+      </ul>
+      <a class="btn ghost" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=plans">Add to Chrome</a>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <div class="price">US$10.89 <small>/ month · or US$108.92 / year</small></div>
+      <ul>
+        <li><b>7-day free trial</b> — cancel before it ends and you pay nothing</li>
+        <li>Parallel backtests (limited by your TradingView plan's indicator slots)</li>
+        <li>Unlimited cycles and all seven search methods</li>
+        <li>Plateau check, Monte Carlo and the out-of-sample test</li>
+        <li>Up to 12 filters, saved setups, CSV/JSON exports</li>
+        <li>One licence for up to 3 browsers</li>
+      </ul>
+      <a class="btn" href="https://pharaohsphinx24.gumroad.com/l/optimizer">Start the free trial</a>
+    </div>
+  </div>
+  <p class="fine">Install the free extension first; the Pro licence key unlocks it. Payments and the trial are handled by Gumroad.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is it safe for my TradingView account?</summary>
+    <p>Be aware of the risk. TradingView's rules say optimizing strategies through external software, scripts, bots and extensions is not allowed, and it can suspend accounts for it (<a href="https://www.tradingview.com/support/solutions/43000674726-why-is-my-account-banned-due-to-suspicious-activity/" rel="noopener">TradingView help article</a>). This extension runs backtests for you, so using it carries that risk to your own account. Weigh it before you run it.</p></details>
+  <details><summary>Does it need my TradingView login or send my strategy anywhere?</summary>
+    <p>No. It works inside the chart you already have open. It has no account, no analytics and no tracking; your strategies, settings and results stay in your browser. The only server it contacts is Gumroad's licence check, and only if you enter a Pro key. <a href="/privacy/">Privacy policy</a>.</p></details>
+  <details><summary>Which TradingView plan do I need?</summary>
+    <p>Any plan where your strategy shows results in the Strategy Tester. Parallel backtests use extra indicator slots, so how many run at once depends on your plan.</p></details>
+  <details><summary>Will the optimized settings make money?</summary>
+    <p>Nobody can promise that. A backtest is a hypothesis, not a track record. The checks tell you whether a result is likely to be luck; the honest next step after a clean result is a forward test on a demo account. Nothing here is financial advice.</p></details>
+  <details><summary>How does the free trial work?</summary>
+    <p>Start it from the Pro page or the Pro button in the panel. Gumroad asks for a card; nothing is charged if you cancel before the 7 days are up, and Pro then ends when the trial ends.</p></details>
+  <details><summary>Which browsers does it work in?</summary>
+    <p>Chrome 111 or newer. Other Chromium browsers that install from the Chrome Web Store usually work too.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Not affiliated with, endorsed or sponsored by TradingView Inc. · Not financial advice.</div>
+  <div><a href="/start/">Quick start</a> · <a href="/optimize-without-overfitting/">Guide</a> · <a href="/privacy/">Privacy</a></div>
+</div></footer>
+</body>
+</html>
