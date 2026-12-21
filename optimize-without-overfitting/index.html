@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to optimize a Pine Script strategy without overfitting it | Trading Strategy Optimizer</title>
+<meta name="description" content="Most TradingView strategy optimization produces a curve-fit. How to search Pine Script inputs efficiently and check the winner with a plateau test, Monte Carlo and an out-of-sample test before you trust it.">
+<link rel="canonical" href="https://moabbas911.github.io/optimize-without-overfitting/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to optimize a Pine Script strategy without overfitting it">
+<meta property="og:description" content="The four checks that separate a real edge from a lucky backtest.">
+<meta property="og:url" content="https://moabbas911.github.io/optimize-without-overfitting/">
+<meta property="og:image" content="https://moabbas911.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to optimize a Pine Script strategy without overfitting it","datePublished":"2026-12-21","author":{"@type":"Organization","name":"Ai.Contento"},"publisher":{"@type":"Organization","name":"Ai.Contento"},"mainEntityOfPage":"https://moabbas911.github.io/optimize-without-overfitting/"}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>for TradingView</small></span></a>
+  <nav>
+    <a href="/#how">How it works</a>
+    <a href="/#plans">Free &amp; Pro</a>
+    <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=nav">Add to Chrome</a>
+  </nav>
+</div></header>
+<main class="article">
+  <p class="eyebrow">Guide</p>
+  <h1>How to optimize a Pine Script strategy without overfitting it</h1>
+  <p class="meta">Ai.Contento · 21 December 2026 · 7-minute read</p>
+<p>Most people who "optimize" a TradingView strategy end up with a worse one. They open the strategy's Settings, try a length of 14, then 15, then 20, watch the net profit climb, and stop at the number that looks best. What they've actually done is find the one setting that fit the noise in that exact slice of history. Run it forward and it falls apart.</p>
+<p>This is the single most common way retail systematic traders lose money on a strategy that "backtested great." This guide is about doing it properly: searching the parameter space efficiently, and — the part almost everyone skips — checking whether the winner is real before you trust it.</p>
+<p>The examples use the <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a>, a free Chrome extension, because it automates both halves. But the ideas apply whatever you use, including doing it by hand.</p>
+<h2>What overfitting actually is</h2>
+<p>A strategy has parameters — a fast EMA length, a slow EMA length, a stop distance, an RSI threshold. Each combination produces a different backtest. When you search hundreds or thousands of combinations and keep the best one, you are running a large number of trials against a single dataset. Some combinations will look excellent purely by luck, the same way that if you flip enough coins, one will come up heads ten times in a row.</p>
+<p>The more combinations you try, the more certain you are to find a lucky one. That is the cruel twist: <strong>the harder you optimize, the more overfit your result tends to be</strong> — unless you actively defend against it.</p>
+<p>Signs a result is overfit:</p>
+<ul>
+<li>It's a <strong>spike</strong>, not a plateau. Length 17 makes money; 16 and 18 lose. Real edges are broad — nearby settings should also work, because markets don't know you picked exactly 17.</li>
+<li>It rests on <strong>very few trades</strong>. Three great trades in five years is not a strategy; it's an anecdote.</li>
+<li>Its profit is <strong>concentrated</strong> in one lucky stretch and flat or negative everywhere else.</li>
+<li>It falls apart on <strong>data the search never saw</strong>.</li>
+</ul>
+<p>Everything below is about catching these four things.</p>
+<h2>Step 1 — Choose one objective, and make it a good one</h2>
+<p>Before searching, decide what "best" means. Net profit alone is the worst possible choice: it rewards taking on huge risk and huge drawdowns, and it rewards curve-fits.</p>
+<p>Better objectives balance return against risk and against how believable the result is:</p>
+<ul>
+<li><strong>Return per unit of drawdown</strong> (CAGR / max drawdown, sometimes called MAR) is a solid default.</li>
+<li>Even better, discount that by how straight the equity curve is, how consistent it is across time, and how many trades it rests on. A strategy that made its money smoothly over 200 trades deserves to outrank one that made the same money in three lucky spikes.</li>
+</ul>
+<p>The Optimizer's default "Quality score" does exactly this, but the principle matters more than the tool: <strong>never optimize for raw profit.</strong></p>
+<p>Also set a hard <strong>minimum-trades filter</strong> (say, 30 or more). It costs nothing and it throws out the small-sample flukes before they can win.</p>
+<h2>Step 2 — Search smart, not exhaustively</h2>
+<p>Say you have four parameters, each with 30 possible values. That's 30 × 30 × 30 × 30 = 810,000 combinations. Testing all of them ("grid search" or brute force) is hopeless — at a second or two per backtest, it's weeks of running.</p>
+<p>You don't need all of them. You need the good region. Two better approaches:</p>
+<ul>
+<li><strong>Bayesian search (TPE)</strong> builds a model of which settings tend to do well and spends its backtests where the payoff is likely, instead of scanning blindly. It usually reaches a good region in a small fraction of the backtests brute force would need.</li>
+<li><strong>Random search</strong> is a surprisingly strong baseline and beats grid search for more than two or three parameters, because it doesn't waste trials holding some parameters fixed.</li>
+</ul>
+<p>Whatever the method, keep the search space sane. Use realistic ranges and step sizes — an EMA length of 10, 11, 12 … not 10.0, 10.1, 10.2. Finer steps just multiply the number of ways to fit noise.</p>
+<h2>Step 3 — The step everyone skips: an out-of-sample test</h2>
+<p>This is what separates a real process from curve-fitting. <strong>Hold back the most recent part of your data and never let the search see it.</strong></p>
+<p>Concretely: take your test period, cut off (say) the last 25%, and optimize only on the first 75%. Then take the winning settings and run them once on that held-out 25%. The search never touched it, so it's the closest thing you have to "the future" without waiting.</p>
+<ul>
+<li>If the strategy holds up on the held-out slice — similar profit factor, still profitable — you have some real evidence.</li>
+<li>If it collapses on data it wasn't fitted to, you overfit. Back to the drawing board.</li>
+</ul>
+<p>A stronger version of the same idea is <strong>walk-forward analysis</strong>: optimize on a window, test on the next, roll forward, repeat. It's more work but it's the gold standard.</p>
+<p>In the Optimizer this is the "Out-of-sample test" option: it scores every candidate only on the in-sample part and reports each one's result on the held-out part, so you can see at a glance whether the ranking survives contact with unseen data. If you do it by hand, the discipline is the same — just never tune against the held-out slice, not even once, or it stops being held-out.</p>
+<div class="cta-box">
+  <h3>Do steps 1–7 on the strategy already on your chart</h3>
+  <p>Trading Strategy Optimizer is a free Chrome extension for TradingView: Bayesian search, a plateau check, Monte Carlo and an out-of-sample test, with a plain-language verdict.</p>
+  <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide-box">Add to Chrome — it's free</a>
+</div>
+<h2>Step 4 — Stress-test the winner</h2>
+<p>A single backtest is one path through history. Two cheap checks tell you how much of the result is luck:</p>
+<ul>
+<li><strong>Plateau check.</strong> Re-run the winner's immediate neighbours (length 16 and 18 around a winning 17, and so on). If they also do well, you're on a plateau — good. If the winner is a lone spike surrounded by losers, it's almost certainly a fluke. This is the most important robustness check and the easiest to do by hand.</li>
+<li><strong>Monte Carlo.</strong> Reshuffle the order of the strategy's trades thousands of times and look at the range of outcomes. If most reshuffles still end up profitable and the drawdowns stay survivable, the result doesn't depend on one lucky sequence. If a meaningful share of reshuffles blow up, the equity curve you saw was the good draw.</li>
+</ul>
+<p>The Optimizer runs both from the trade list without extra backtests, but you can do a plateau check manually in five minutes, and it's worth it every single time.</p>
+<h2>Step 5 — Read the verdict honestly</h2>
+<p>Put the checks together:</p>
+<ul>
+<li>Enough trades? ✓</li>
+<li>Neighbours also work (plateau, not spike)? ✓</li>
+<li>Survives Monte Carlo reshuffling? ✓</li>
+<li>Holds up on the held-out data? ✓</li>
+</ul>
+<p>Only a result that passes all four is worth taking further. And even then, the honest ceiling on any backtest is: <em>this is worth forward-testing.</em> Not "this is profitable." A backtest is a hypothesis, not a track record.</p>
+<p><strong>The next step after a clean optimization is always a forward test on a demo account, not live money.</strong> Anyone — or any tool — that tells you a backtest means you're ready to trade real capital is selling you something.</p>
+<h2>A quick checklist</h2>
+<ol>
+<li>Pick a risk-adjusted objective (not net profit). Set a minimum-trades filter.</li>
+<li>Use realistic ranges and step sizes.</li>
+<li>Search with Bayesian or random, not exhaustive grid.</li>
+<li>Hold out the most recent slice; never optimize against it.</li>
+<li>Plateau-check the winner's neighbours.</li>
+<li>Monte Carlo the trade order.</li>
+<li>Confirm it holds on the held-out slice.</li>
+<li>If it passes everything, forward-test on demo. Only then consider live.</li>
+</ol>
+<p>Skip steps 4–7 and you don't have a strategy — you have a story your backtest told you.</p>
+<hr />
+<p><em>A note on tools and rules:</em> TradingView's own rules say that optimizing strategies through external software, scripts, bots and extensions is not allowed, and that it can suspend accounts for it. Any extension that automates backtests — including the one linked here — carries that risk to your TradingView account, so weigh it and read the tool's own warning before you run it. Nothing here is financial advice. Backtested results are historical and do not predict future performance.</p>
+<p><em>The <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a> is free to install and does everything in steps 1–7 on the strategy already on your chart.</em></p>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Not affiliated with TradingView Inc. · Not financial advice.</div>
+  <div><a href="/">Home</a> · <a href="/start/">Quick start</a> · <a href="/privacy/">Privacy</a></div>
+</div></footer>
+</body>
+</html>
