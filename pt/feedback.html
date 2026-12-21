@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que pena ver você partir — Trading Strategy Optimizer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/pt/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>para TradingView</small></span></a>
+  <nav>
+    <details class="lang"><summary title="Idioma" aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>PT</span></summary><div class="menu"><a href="/feedback/" hreflang="en" lang="en">English</a><a href="/fr/feedback" hreflang="fr" lang="fr">Français</a><a href="/de/feedback" hreflang="de" lang="de">Deutsch</a><a href="/es/feedback" hreflang="es" lang="es">Español</a><a href="/pt/feedback" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a><a href="/it/feedback" hreflang="it" lang="it">Italiano</a><a href="/tr/feedback" hreflang="tr" lang="tr">Türkçe</a></div></details>
+  </nav>
+</div></header>
+
+<main class="article">
+  <h1>Que pena ver você partir</h1>
+  <p>O Optimizer é feito por uma pessoa só, e uma única resposta aqui me diz o que corrigir. É opcional e anônimo: sem e-mail, sem nome, sem login.</p>
+
+  <form id="fb" action="https://docs.google.com/forms/d/e/1FAIpQLSdR-TMgRBawt23HLO16E_T2YDVzsYRY_oAsPWMkQi7q4IT4kw/formResponse" method="POST" target="sink">
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend style="font-weight:650;font-size:18px">Qual foi o motivo principal?</legend>
+      <div class="choices">
+        <label><input type="radio" name="entry.425681221" value="It didn't work on my chart" required> Não funcionou no meu gráfico</label>
+        <label><input type="radio" name="entry.425681221" value="Hard to figure out how to use it"> Difícil entender como usar</label>
+        <label><input type="radio" name="entry.425681221" value="The free plan was too limited"> O plano grátis era limitado demais</label>
+        <label><input type="radio" name="entry.425681221" value="Pro costs too much"> O Pro custa caro demais</label>
+        <label><input type="radio" name="entry.425681221" value="Worried about my TradingView account"> Preocupação com minha conta do TradingView</label>
+        <label><input type="radio" name="entry.425681221" value="Results didn't help me"> Os resultados não me ajudaram</label>
+        <label><input type="radio" name="entry.425681221" value="Switched to another tool"> Mudei para outra ferramenta</label>
+        <label><input type="radio" name="entry.425681221" value="I only needed it once"> Só precisei uma vez</label>
+        <label><input type="radio" name="entry.425681221" value="Something else"> Outro motivo</label>
+      </div>
+    </fieldset>
+    <label for="more" style="font-weight:650">O que teria feito você continuar com ele? <span style="color:var(--mute);font-weight:400">(opcional)</span></label>
+    <textarea id="more" name="entry.1585441247" maxlength="2000" placeholder="Um recurso que falta, um bug, algo confuso…"></textarea>
+    <input type="hidden" name="entry.276670237" id="ver" value="">
+    <p style="margin-top:16px"><button class="btn" type="submit" id="send">Enviar</button></p>
+  </form>
+  <iframe name="sink" title="" hidden style="display:none"></iframe>
+
+  <div id="thanks" hidden>
+    <div class="cta-box">
+      <h3>Obrigado — isso ajuda.</h3>
+      <p>Se quiser uma resposta, ou se o problema foi um bug, o e-mail na <a href="/privacy/pt">página de privacidade</a> chega direto a mim.</p>
+      <a class="btn ghost" href="/pt/optimize-without-overfitting">Ler: otimizar sem sobreajuste</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Sem vínculo com a TradingView Inc.</div>
+  <div><a href="/pt/">Início</a> · <a href="/privacy/pt">Privacidade</a></div>
+</div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+<script>
+(function () {
+  // The extension adds ?v=<version> to this page's address; nothing else is in it.
+  var v = (new URLSearchParams(location.search).get('v') || '').replace(/[^0-9A-Za-z.\-]/g, '').slice(0, 20);
+  document.getElementById('ver').value = v;
+  var form = document.getElementById('fb');
+  form.addEventListener('submit', function () {
+    document.getElementById('send').disabled = true;
+    // The answer posts into the hidden frame; show the thanks once it has gone.
+    setTimeout(function () { form.hidden = true; document.getElementById('thanks').hidden = false; }, 600);
+  });
+})();
+</script>
+</body>
+</html>
