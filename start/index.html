@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start — Trading Strategy Optimizer for TradingView</title>
+<meta name="description" content="Your first optimization run with the Trading Strategy Optimizer Chrome extension for TradingView, in four steps.">
+<link rel="canonical" href="https://moabbas911.github.io/start/">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>for TradingView</small></span></a>
+  <nav>
+    <a href="/optimize-without-overfitting/">Guide</a>
+    <a href="/#faq">FAQ</a>
+    <a class="btn small" href="https://www.tradingview.com/chart/">Open TradingView</a>
+  </nav>
+</div></header>
+
+<main class="article">
+  <p class="eyebrow">Installed — thank you</p>
+  <h1>Your first run in four steps</h1>
+  <p class="meta">Takes about two minutes. Nothing changes on your chart until you press Apply.</p>
+
+  <div class="note"><b>The one step almost everyone misses:</b> if you already had a TradingView tab open, <b>reload it</b>. Chrome only adds an extension to pages that load after it was installed, so an old tab will not show the panel.</div>
+
+  <h2>1. Open a chart with a strategy on it</h2>
+  <p>Open <a href="https://www.tradingview.com/chart/">a TradingView chart</a> and add a <strong>strategy</strong> — your own Pine script or a public one (for example, search "Supertrend Strategy" in Indicators). It has to be a strategy, not an indicator: the Strategy Tester tab at the bottom should show results.</p>
+
+  <h2>2. Open the panel</h2>
+  <p>Click the <strong>Optimizer</strong> button at the bottom right of the chart, or the extension's icon in Chrome's toolbar (pin it from the puzzle-piece menu so it's always there). The panel picks up the strategy on the chart. If it says there is none, press <strong>⟳</strong> in its header.</p>
+
+  <h2>3. Choose what to optimize</h2>
+  <ul>
+    <li><strong>Optimize for:</strong> leave it on <em>Quality score</em> to start — it balances return against drawdown and how believable the result is. Never optimize for raw net profit.</li>
+    <li><strong>Parameters:</strong> tick two or three inputs that matter (lengths, thresholds, stop distances) and keep realistic ranges and steps.</li>
+    <li><strong>Filters:</strong> add "Total trades ≥ 30" so small-sample flukes can't win.</li>
+    <li><strong>Method:</strong> keep <em>Bayesian TPE</em>; it needs the fewest backtests to reach a good answer.</li>
+  </ul>
+
+  <h2>4. Run, then read the verdict</h2>
+  <p>Press <strong>Run Optimization</strong>. When it finishes, the card at the top of Results shows the recommended settings and a plain-language verdict. Press <strong>Apply to chart</strong> to try them, and <strong>Restore original</strong> to undo. A good result is worth a forward test on a demo account — not live money yet.</p>
+
+  <div class="cta-box">
+    <h3>Want the overfitting checks and parallel backtests?</h3>
+    <p>Pro adds the plateau check, Monte Carlo, the out-of-sample test, unlimited cycles and several backtests at once. It starts with a 7-day free trial — cancel before it ends and you pay nothing.</p>
+    <a class="btn" href="https://pharaohsphinx24.gumroad.com/l/optimizer">Start the free trial</a>
+  </div>
+
+  <h2>Before you run it</h2>
+  <p>TradingView's rules say optimizing through external software, scripts, bots and extensions is not allowed, and it can suspend accounts for it (<a href="https://www.tradingview.com/support/solutions/43000674726-why-is-my-account-banned-due-to-suspicious-activity/" rel="noopener">TradingView help article</a>). Using this extension carries that risk to your own account, so weigh it first.</p>
+
+  <hr>
+  <p>New to optimizing? Read <a href="/optimize-without-overfitting/">How to optimize a Pine Script strategy without overfitting it</a> — the four checks that separate a real edge from a lucky backtest.</p>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Not affiliated with TradingView Inc. · Not financial advice.</div>
+  <div><a href="/">Home</a> · <a href="/privacy/">Privacy</a></div>
+</div></footer>
+</body>
+</html>
