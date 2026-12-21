@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry to see you go — Trading Strategy Optimizer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>for TradingView</small></span></a>
+</div></header>
+
+<main class="article">
+  <h1>Sorry to see you go</h1>
+  <p>The Optimizer is built by one person, and a single answer here tells me what to fix. It's optional and anonymous: no email, no name, no sign-in.</p>
+
+  <form id="fb" action="https://docs.google.com/forms/d/e/1FAIpQLSdR-TMgRBawt23HLO16E_T2YDVzsYRY_oAsPWMkQi7q4IT4kw/formResponse" method="POST" target="sink">
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend style="font-weight:650;font-size:18px">What was the main reason?</legend>
+      <div class="choices">
+        <label><input type="radio" name="entry.425681221" value="It didn't work on my chart" required> It didn't work on my chart</label>
+        <label><input type="radio" name="entry.425681221" value="Hard to figure out how to use it"> Hard to figure out how to use it</label>
+        <label><input type="radio" name="entry.425681221" value="The free plan was too limited"> The free plan was too limited</label>
+        <label><input type="radio" name="entry.425681221" value="Pro costs too much"> Pro costs too much</label>
+        <label><input type="radio" name="entry.425681221" value="Worried about my TradingView account"> Worried about my TradingView account</label>
+        <label><input type="radio" name="entry.425681221" value="Results didn't help me"> The results didn't help me</label>
+        <label><input type="radio" name="entry.425681221" value="Switched to another tool"> Switched to another tool</label>
+        <label><input type="radio" name="entry.425681221" value="I only needed it once"> I only needed it once</label>
+        <label><input type="radio" name="entry.425681221" value="Something else"> Something else</label>
+      </div>
+    </fieldset>
+    <label for="more" style="font-weight:650">What would have made you keep it? <span style="color:var(--mute);font-weight:400">(optional)</span></label>
+    <textarea id="more" name="entry.1585441247" maxlength="2000" placeholder="A missing feature, a bug, something confusing…"></textarea>
+    <input type="hidden" name="entry.276670237" id="ver" value="">
+    <p style="margin-top:16px"><button class="btn" type="submit" id="send">Send</button></p>
+  </form>
+  <iframe name="sink" title="" hidden style="display:none"></iframe>
+
+  <div id="thanks" hidden>
+    <div class="cta-box">
+      <h3>Thank you — that helps.</h3>
+      <p>If you'd like a reply, or the problem was a bug, the email address on the <a href="/privacy/">privacy page</a> reaches me directly.</p>
+      <a class="btn ghost" href="/optimize-without-overfitting/">Read: optimizing without overfitting</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Not affiliated with TradingView Inc.</div>
+  <div><a href="/">Home</a> · <a href="/privacy/">Privacy</a></div>
+</div></footer>
+<script>
+(function () {
+  // The extension adds ?v=<version> to this page's address; nothing else is in it.
+  var v = (new URLSearchParams(location.search).get('v') || '').replace(/[^0-9A-Za-z.\-]/g, '').slice(0, 20);
+  document.getElementById('ver').value = v;
+  var form = document.getElementById('fb');
+  form.addEventListener('submit', function () {
+    document.getElementById('send').disabled = true;
+    // The answer posts into the hidden frame; show the thanks once it has gone.
+    setTimeout(function () { form.hidden = true; document.getElementById('thanks').hidden = false; }, 600);
+  });
+})();
+</script>
+</body>
+</html>
