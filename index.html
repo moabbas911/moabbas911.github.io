@@ -6,23 +6,27 @@
 <title>Trading Strategy Optimizer for TradingView — free Pine Script strategy optimizer</title>
 <meta name="description" content="Free Chrome extension that optimizes the inputs of any TradingView Pine strategy against every Strategy Tester metric — Bayesian search, parallel backtests, and overfitting checks before you trust a result.">
 <link rel="canonical" href="https://moabbas911.github.io/">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/">
 <link rel="icon" href="/assets/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trading Strategy Optimizer for TradingView">
 <meta property="og:description" content="Find better settings for your Pine strategy — and find out whether they are real. Free Chrome extension.">
 <meta property="og:url" content="https://moabbas911.github.io/">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://moabbas911.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Trading Strategy Optimizer for TradingView",
- "applicationCategory":"FinanceApplication","operatingSystem":"Chrome",
- "description":"Chrome extension that optimizes the inputs of TradingView Pine strategies with Bayesian search, parallel backtests and overfitting checks.",
- "url":"https://moabbas911.github.io/","downloadUrl":"https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon",
- "publisher":{"@type":"Organization","name":"Ai.Contento"},
- "offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},
-           {"@type":"Offer","name":"Pro (monthly)","price":"10.89","priceCurrency":"USD"},
-           {"@type":"Offer","name":"Pro (yearly)","price":"108.92","priceCurrency":"USD"}]}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trading Strategy Optimizer for TradingView", "applicationCategory": "FinanceApplication", "operatingSystem": "Chrome", "inLanguage": "en", "description": "Chrome extension that optimizes the inputs of TradingView Pine strategies with Bayesian search, parallel backtests and overfitting checks.", "url": "https://moabbas911.github.io/", "downloadUrl": "https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon", "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro (monthly)", "price": "10.89", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro (yearly)", "price": "108.92", "priceCurrency": "USD"}]}
 </script>
 </head>
 <body>
@@ -33,6 +37,7 @@
     <a href="#plans">Free &amp; Pro</a>
     <a href="/optimize-without-overfitting/">Guide</a>
     <a href="#faq">FAQ</a>
+    <details class="lang"><summary title="Language" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>EN</span></summary><div class="menu"><a href="/" hreflang="en" lang="en" aria-current="page">English</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></div></details>
     <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=nav">Add to Chrome</a>
   </nav>
 </div></header>
@@ -133,5 +138,10 @@
   <div>© 2026 Ai.Contento · Not affiliated with, endorsed or sponsored by TradingView Inc. · Not financial advice.</div>
   <div><a href="/start/">Quick start</a> · <a href="/optimize-without-overfitting/">Guide</a> · <a href="/privacy/">Privacy</a></div>
 </div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
 </body>
 </html>

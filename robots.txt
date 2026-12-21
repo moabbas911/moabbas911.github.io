@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /feedback/
+Disallow: /fr/feedback
+Disallow: /de/feedback
+Disallow: /es/feedback
+Disallow: /pt/feedback
+Disallow: /it/feedback
+Disallow: /tr/feedback
 Sitemap: https://moabbas911.github.io/sitemap.xml

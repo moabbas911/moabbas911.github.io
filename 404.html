@@ -1,5 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — Trading Strategy Optimizer</title><meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/style.css"></head>
-<body><main class="article"><h1>Page not found</h1><p><a href="/">Go to the home page</a> or <a href="/optimize-without-overfitting/">read the guide</a>.</p></main></body></html>
+<body><main class="article"><h1 id="h">Page not found</h1><p id="p"><a href="/">Go to the home page</a> or <a href="/optimize-without-overfitting/">read the guide</a>.</p></main>
+<script>
+(function () {
+  // In the language of the address (/fr/…), else the browser's.
+  var T = {"en": ["Page not found — Trading Strategy Optimizer", "Page not found", "<a href=\"/\">Go to the home page</a> or <a href=\"/optimize-without-overfitting/\">read the guide</a>."], "fr": ["Page introuvable — Trading Strategy Optimizer", "Page introuvable", "<a href=\"/fr/\">Aller à l’accueil</a> ou <a href=\"/fr/optimize-without-overfitting\">lire le guide</a>."], "de": ["Seite nicht gefunden — Trading Strategy Optimizer", "Seite nicht gefunden", "<a href=\"/de/\">Zur Startseite</a> oder <a href=\"/de/optimize-without-overfitting\">den Leitfaden lesen</a>."], "es": ["Página no encontrada — Trading Strategy Optimizer", "Página no encontrada", "<a href=\"/es/\">Ir a la página de inicio</a> o <a href=\"/es/optimize-without-overfitting\">leer la guía</a>."], "pt": ["Página não encontrada — Trading Strategy Optimizer", "Página não encontrada", "<a href=\"/pt/\">Ir para a página inicial</a> ou <a href=\"/pt/optimize-without-overfitting\">ler o guia</a>."], "it": ["Pagina non trovata — Trading Strategy Optimizer", "Pagina non trovata", "<a href=\"/it/\">Vai alla home</a> oppure <a href=\"/it/optimize-without-overfitting\">leggi la guida</a>."], "tr": ["Sayfa bulunamadı — Trading Strategy Optimizer", "Sayfa bulunamadı", "<a href=\"/tr/\">Ana sayfaya gidin</a> veya <a href=\"/tr/optimize-without-overfitting\">rehberi okuyun</a>."]};
+  var m = location.pathname.match(/^\/(?:privacy\/)?(fr|de|es|pt|it|tr)(\/|$)/);
+  var n = m ? m[1] : ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+  var t = T[n]; if (!t) return;
+  document.documentElement.lang = n; document.title = t[0];
+  document.getElementById('h').textContent = t[1]; document.getElementById('p').innerHTML = t[2];
+})();
+</script>
+</body></html>
