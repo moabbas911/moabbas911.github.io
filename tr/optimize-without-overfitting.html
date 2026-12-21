@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bir Pine Script stratejisini aşırı uydurmadan optimize etmek | Trading Strategy Optimizer</title>
+<meta name="description" content="TradingView strateji optimizasyonlarının çoğu aşırı uyumla sonuçlanır. Pine Script girdilerini verimli şekilde aramak ve kazananı güvenmeden önce plato testi, Monte Carlo ve örneklem dışı testle kontrol etmek.">
+<link rel="canonical" href="https://moabbas911.github.io/tr/optimize-without-overfitting">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/optimize-without-overfitting/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/optimize-without-overfitting">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/optimize-without-overfitting">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/optimize-without-overfitting">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/optimize-without-overfitting">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/optimize-without-overfitting">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/optimize-without-overfitting">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/optimize-without-overfitting/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bir Pine Script stratejisini aşırı uydurmadan optimize etmek">
+<meta property="og:description" content="Gerçek bir avantajı şanslı bir backtestten ayıran dört kontrol.">
+<meta property="og:url" content="https://moabbas911.github.io/tr/optimize-without-overfitting">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://moabbas911.github.io/assets/og-tr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Bir Pine Script stratejisini aşırı uydurmadan optimize etmek", "inLanguage": "tr", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/tr/optimize-without-overfitting"}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/tr/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>TradingView için</small></span></a>
+  <nav>
+    <a href="/tr/#how">Nasıl çalışır</a>
+    <a href="/tr/#plans">Ücretsiz ve Pro</a>
+    <details class="lang"><summary title="Dil" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><div class="menu"><a href="/optimize-without-overfitting/" hreflang="en" lang="en">English</a><a href="/fr/optimize-without-overfitting" hreflang="fr" lang="fr">Français</a><a href="/de/optimize-without-overfitting" hreflang="de" lang="de">Deutsch</a><a href="/es/optimize-without-overfitting" hreflang="es" lang="es">Español</a><a href="/pt/optimize-without-overfitting" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/optimize-without-overfitting" hreflang="it" lang="it">Italiano</a><a href="/tr/optimize-without-overfitting" hreflang="tr" lang="tr" aria-current="page">Türkçe</a></div></details>
+    <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=tr&amp;utm_source=site&amp;utm_medium=nav">Chrome’a ekle</a>
+  </nav>
+</div></header>
+
+<main class="article">
+  <p class="eyebrow">Rehber</p>
+  <h1>Bir Pine Script stratejisini aşırı uydurmadan optimize etmek</h1>
+  <p class="meta">Ai.Contento · 21 Aralık 2026 · 7 dakikalık okuma</p>
+<p>Bir TradingView stratejisini “optimize eden” çoğu kişi daha kötü bir stratejiyle sonuçlanır. Stratejinin ayarlarını açar, 14 uzunluğunu dener, sonra 15’i, sonra 20’yi, net kârın yükselişini izler ve en iyi görünen sayıda durur. Aslında yaptıkları, geçmişin o belirli dilimindeki gürültüye uyan tek ayarı bulmaktır. İleriye dönük çalıştırıldığında çöker.</p>
+<p>Bireysel sistematik yatırımcıların “backtesti harika olan” bir stratejide para kaybetmesinin en yaygın yolu budur. Bu rehber bunu doğru yapmakla ilgilidir: parametre uzayını verimli şekilde aramak ve — neredeyse herkesin atladığı kısım — kazanana güvenmeden önce gerçek olup olmadığını kontrol etmek.</p>
+<p>Örnekler, her iki yarıyı da otomatikleştirdiği için ücretsiz bir Chrome eklentisi olan <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=tr&amp;utm_source=site&amp;utm_medium=guide">TradingView için Trading Strategy Optimizer</a>’ı kullanıyor. Ama fikirler, elle yapmak da dahil, hangi aracı kullanırsanız kullanın geçerlidir.</p>
+<h2>Aşırı uyum gerçekte nedir</h2>
+<p>Bir stratejinin parametreleri vardır — hızlı bir EMA uzunluğu, yavaş bir EMA uzunluğu, bir stop mesafesi, bir RSI eşiği. Her kombinasyon farklı bir backtest üretir. Yüzlerce ya da binlerce kombinasyonu arayıp en iyisini tuttuğunuzda, tek bir veri kümesi üzerinde çok sayıda deneme yapmış olursunuz. Bazı kombinasyonlar tamamen şans eseri mükemmel görünür; tıpkı yeterince yazı tura atarsanız birinin art arda on kez tura gelmesi gibi.</p>
+<p>Ne kadar çok kombinasyon denerseniz şanslı birini bulmanız o kadar kesinleşir. İşte acı ironi: <strong>ne kadar sıkı optimize ederseniz sonucunuz o kadar aşırı uyumlu olma eğilimindedir</strong> — buna karşı aktif olarak önlem almadığınız sürece.</p>
+<p>Bir sonucun aşırı uyumlu olduğunun işaretleri:</p>
+<ul>
+<li>Plato değil, bir <strong>tepe</strong>dir. 17 uzunluğu kazandırır; 16 ve 18 kaybettirir. Gerçek avantajlar geniştir — yakın ayarlar da işe yaramalıdır, çünkü piyasalar tam olarak 17’yi seçtiğinizi bilmez.</li>
+<li><strong>Çok az işleme</strong> dayanır. Beş yılda üç harika işlem bir strateji değildir; bir anekdottur.</li>
+<li>Kârı şanslı tek bir döneme <strong>yoğunlaşmıştır</strong>, başka her yerde düz ya da negatiftir.</li>
+<li><strong>Aramanın hiç görmediği verilerde</strong> çöker.</li>
+</ul>
+<p>Aşağıdaki her şey bu dört şeyi yakalamakla ilgilidir.</p>
+<h2>Adım 1 — Tek bir hedef seçin, ve iyi bir hedef olsun</h2>
+<p>Aramadan önce “en iyi”nin ne demek olduğuna karar verin. Tek başına net kâr mümkün olan en kötü seçimdir: devasa risk almayı, devasa düşüşleri ve aşırı uyumu ödüllendirir.</p>
+<p>Daha iyi hedefler getiriyi riske ve sonucun ne kadar inandırıcı olduğuna göre dengeler:</p>
+<ul>
+<li><strong>Düşüş birimi başına getiri</strong> (CAGR / maksimum düşüş, bazen MAR denir) sağlam bir varsayılandır.</li>
+<li>Daha da iyisi, bunu sermaye eğrisinin ne kadar düz olduğuna, zaman içinde ne kadar tutarlı olduğuna ve kaç işleme dayandığına göre düzeltin. Parasını 200 işlem boyunca düzenli kazanan bir strateji, aynı parayı üç şanslı sıçramayla kazanandan daha üstte yer almayı hak eder.</li>
+</ul>
+<p>Optimizer’ın varsayılan “Kalite puanı” tam olarak bunu yapar, ama ilke araçtan daha önemlidir: <strong>asla ham kâra göre optimize etmeyin.</strong></p>
+<p>Ayrıca kesin bir <strong>minimum işlem sayısı filtresi</strong> belirleyin (örneğin 30 veya daha fazla). Hiçbir maliyeti yoktur ve küçük örneklemdeki şans eseri sonuçları kazanmadan önce eler.</p>
+<h2>Adım 2 — Her şeyi değil, akıllıca arayın</h2>
+<p>Diyelim ki her biri 30 olası değere sahip dört parametreniz var. Bu 30 × 30 × 30 × 30 = 810.000 kombinasyon eder. Hepsini test etmek (“ızgara araması” ya da kaba kuvvet) umutsuzdur — backtest başına bir iki saniyeyle haftalarca çalışma demektir.</p>
+<p>Hepsine ihtiyacınız yok. İyi bölgeye ihtiyacınız var. Daha iyi iki yaklaşım:</p>
+<ul>
+<li><strong>Bayesçi arama (TPE)</strong>, hangi ayarların iyi sonuç verme eğiliminde olduğuna dair bir model kurar ve körü körüne taramak yerine backtestlerini getirinin muhtemel olduğu yerlere harcar. Genellikle kaba kuvvetin ihtiyaç duyacağı backtestlerin küçük bir kısmıyla iyi bir bölgeye ulaşır.</li>
+<li><strong>Rastgele arama</strong> şaşırtıcı derecede güçlü bir temel çizgidir ve iki üçten fazla parametrede ızgarayı geçer, çünkü bazı parametreleri sabit tutarak deneme harcamaz.</li>
+</ul>
+<p>Yöntem ne olursa olsun arama uzayını makul tutun. Gerçekçi aralıklar ve adımlar kullanın — 10, 11, 12… gibi bir EMA uzunluğu; 10,0, 10,1, 10,2 değil. Daha ince adımlar yalnızca gürültüye uyma yollarını çoğaltır.</p>
+<h2>Adım 3 — Herkesin atladığı adım: örneklem dışı test</h2>
+<p>Gerçek bir süreci eğri uydurmadan ayıran budur. <strong>Verilerinizin en yeni kısmını ayırın ve aramanın onu görmesine asla izin vermeyin.</strong></p>
+<p>Somut olarak: test döneminizi alın, (örneğin) son %25’i kesin ve yalnızca ilk %75 üzerinde optimize edin. Sonra kazanan ayarları alın ve ayrılan %25 üzerinde bir kez çalıştırın. Arama ona hiç dokunmadı; beklemeden “geleceğe” en yakın şey budur.</p>
+<ul>
+<li>Strateji ayrılan dilimde ayakta kalıyorsa — benzer kâr faktörü, hâlâ kârlı — elinizde gerçek bir kanıt var.</li>
+<li>Uydurulmadığı verilerde çöküyorsa aşırı uyum yapmışsınızdır. Başa dönün.</li>
+</ul>
+<p>Aynı fikrin daha güçlü bir sürümü <strong>walk-forward analizi</strong>dir: bir pencerede optimize edin, sonrakinde test edin, ilerleyin, tekrarlayın. Daha fazla emek ister ama altın standarttır.</p>
+<p>Optimizer’da bu, “Örneklem dışı test” seçeneğidir: her adayı yalnızca örneklem içi kısımda puanlar ve her birinin ayrılan kısımdaki sonucunu gösterir; böylece sıralamanın görülmemiş verilerle karşılaşınca ayakta kalıp kalmadığını bir bakışta görürsünüz. Elle yaparken disiplin aynıdır — ayrılan dilime bakarak hiçbir şeyi ayarlamayın, bir kez bile; yoksa artık ayrılmış olmaz.</p>
+<div class="cta-box">
+  <h3>1–7. adımları grafiğinizdeki stratejide yapın</h3>
+  <p>Trading Strategy Optimizer, TradingView için ücretsiz bir Chrome eklentisidir: Bayesçi arama, plato kontrolü, Monte Carlo ve örneklem dışı test, sade bir dille yazılmış bir kararla.</p>
+  <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=tr&amp;utm_source=site&amp;utm_medium=guide-box">Chrome’a ekle — ücretsiz</a>
+</div>
+<h2>Adım 4 — Kazananı stres testine sokun</h2>
+<p>Tek bir backtest, geçmişin içinden geçen tek bir yoldur. İki ucuz kontrol, sonucun ne kadarının şans olduğunu söyler:</p>
+<ul>
+<li><strong>Plato kontrolü.</strong> Kazananın yakın komşularını yeniden çalıştırın (kazanan 17’nin çevresinde 16 ve 18 gibi). Onlar da iyi sonuç veriyorsa bir platodasınız — iyi. Kazanan, kaybedenlerle çevrili yalnız bir tepeyse neredeyse kesinlikle bir tesadüftür. Bu en önemli sağlamlık kontrolüdür ve elle yapması en kolay olanıdır.</li>
+<li><strong>Monte Carlo.</strong> Stratejinin işlem sırasını binlerce kez karıştırın ve sonuç yelpazesine bakın. Karıştırmaların çoğu hâlâ kârlıysa ve düşüşler katlanılabilir kalıyorsa sonuç şanslı tek bir sıraya bağlı değildir. Karıştırmaların kayda değer bir kısmı patlıyorsa, gördüğünüz sermaye eğrisi şanslı çekilişti.</li>
+</ul>
+<p>Optimizer ikisini de ek backtest olmadan işlem listesinden yapar, ama bir plato kontrolünü elle beş dakikada yapabilirsiniz ve her seferinde buna değer.</p>
+<h2>Adım 5 — Kararı dürüstçe okuyun</h2>
+<p>Kontrolleri bir araya getirin:</p>
+<ul>
+<li>Yeterli işlem var mı? ✓</li>
+<li>Komşular da çalışıyor mu (tepe değil plato)? ✓</li>
+<li>Monte Carlo karıştırmasına dayanıyor mu? ✓</li>
+<li>Ayrılan verilerde ayakta kalıyor mu? ✓</li>
+</ul>
+<p>Yalnızca dördünü de geçen bir sonuç ileriye taşınmaya değer. O zaman bile herhangi bir backtestin dürüst tavanı şudur: <em>bu, ileriye dönük test etmeye değer.</em> “Bu kârlı” değil. Backtest bir hipotezdir, gerçekleşmiş bir performans değil.</p>
+<p><strong>Temiz bir optimizasyondan sonraki adım her zaman demo hesapta ileriye dönük bir testtir, gerçek para değil.</strong> Bir backtestin gerçek sermayeyle işlem yapmaya hazır olduğunuz anlamına geldiğini söyleyen herkes — ya da her araç — size bir şey satmaya çalışıyordur.</p>
+<h2>Hızlı bir kontrol listesi</h2>
+<ol>
+<li>Riske göre ayarlanmış bir hedef seçin (net kâr değil). Minimum işlem sayısı filtresi belirleyin.</li>
+<li>Gerçekçi aralıklar ve adımlar kullanın.</li>
+<li>Kapsamlı ızgara değil, Bayesçi ya da rastgele arama kullanın.</li>
+<li>En yeni dilimi ayırın; asla onun üzerinde optimize etmeyin.</li>
+<li>Kazananın komşularında plato kontrolü yapın.</li>
+<li>İşlem sırasını Monte Carlo’dan geçirin.</li>
+<li>Ayrılan dilimde ayakta kaldığını doğrulayın.</li>
+<li>Her şeyi geçerse demo hesapta ileriye dönük test edin. Ancak ondan sonra gerçeğini düşünün.</li>
+</ol>
+<p>4–7. adımları atlarsanız elinizde bir strateji olmaz — backtestinizin size anlattığı bir hikâye olur.</p>
+<hr />
+<p><em>Araçlar ve kurallar hakkında bir not:</em> TradingView’in kuralları, stratejileri harici yazılım, komut dosyası, bot ve eklentilerle optimize etmeye izin verilmediğini ve TradingView’in bu nedenle hesapları askıya alabileceğini söyler. Backtestleri otomatikleştiren her eklenti — burada bağlantısı verilen de dahil — bu riski TradingView hesabınıza taşır; çalıştırmadan önce bunu tartın ve aracın kendi uyarısını okuyun. Buradaki hiçbir şey yatırım tavsiyesi değildir. Backtest sonuçları geçmişe aittir ve gelecekteki performansı öngörmez.</p>
+<p><em><a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=tr&amp;utm_source=site&amp;utm_medium=guide">TradingView için Trading Strategy Optimizer</a> ücretsiz kurulur ve 1–7. adımlardaki her şeyi grafiğinizdeki strateji üzerinde yapar.</em></p>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · TradingView Inc. ile bağlantılı değildir · Yatırım tavsiyesi değildir.</div>
+  <div><a href="/tr/">Ana sayfa</a> · <a href="/tr/start">Hızlı başlangıç</a> · <a href="/privacy/tr">Gizlilik</a></div>
+</div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+</body>
+</html>

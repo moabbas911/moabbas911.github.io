@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hızlı başlangıç — TradingView için Trading Strategy Optimizer</title>
+<meta name="description" content="TradingView için Trading Strategy Optimizer Chrome eklentisiyle ilk optimizasyonunuz, dört adımda.">
+<link rel="canonical" href="https://moabbas911.github.io/tr/start">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/start/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/start">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/start">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/start">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/start">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/start">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/start">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/start/">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/tr/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>TradingView için</small></span></a>
+  <nav>
+    <a href="/tr/optimize-without-overfitting">Rehber</a>
+    <a href="/tr/#faq">SSS</a>
+    <details class="lang"><summary title="Dil" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>TR</span></summary><div class="menu"><a href="/start/" hreflang="en" lang="en">English</a><a href="/fr/start" hreflang="fr" lang="fr">Français</a><a href="/de/start" hreflang="de" lang="de">Deutsch</a><a href="/es/start" hreflang="es" lang="es">Español</a><a href="/pt/start" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/start" hreflang="it" lang="it">Italiano</a><a href="/tr/start" hreflang="tr" lang="tr" aria-current="page">Türkçe</a></div></details>
+    <a class="btn small" href="https://www.tradingview.com/chart/">TradingView’i aç</a>
+  </nav>
+</div></header>
+
+<main class="article">
+  <p class="eyebrow">Kuruldu — teşekkürler</p>
+  <h1>Dört adımda ilk optimizasyonunuz</h1>
+  <p class="meta">Yaklaşık iki dakika sürer. Uygula’ya basana kadar grafiğinizde hiçbir şey değişmez.</p>
+
+  <div class="note"><b>Neredeyse herkesin atladığı adım:</b> zaten açık bir TradingView sekmeniz varsa <b>onu yenileyin</b>. Chrome bir eklentiyi yalnızca kurulumdan sonra yüklenen sayfalara ekler, bu yüzden eski bir sekme paneli göstermez.</div>
+
+  <h2>1. Stratejili bir grafik açın</h2>
+  <p><a href="https://www.tradingview.com/chart/">Bir TradingView grafiği</a> açın ve bir <strong>strateji</strong> ekleyin — kendi Pine komut dosyanız ya da herkese açık bir tane (örneğin Göstergeler’de “Supertrend Strategy” aratın). Gösterge değil, strateji olmalı: alttaki Strateji Test Aracı sekmesi sonuç göstermelidir.</p>
+
+  <h2>2. Paneli açın</h2>
+  <p>Grafiğin sağ altındaki <strong>Optimizer</strong> düğmesine ya da Chrome araç çubuğundaki eklenti simgesine tıklayın (her zaman elinizin altında olması için yapboz parçası menüsünden sabitleyin). Panel grafikteki stratejiyi algılar. Strateji olmadığını söylerse başlığındaki <strong>⟳</strong> düğmesine basın.</p>
+
+  <p>Panel TradingView’in dilini izler. Başka bir dil seçmek için: <strong>Plan → Dil</strong>.</p>
+
+  <h2>3. Neyin optimize edileceğini seçin</h2>
+  <ul>
+    <li><strong>Optimizasyon hedefi:</strong> başlangıçta <em>Kalite puanı</em> olarak bırakın — getiriyi düşüşe ve sonucun ne kadar inandırıcı olduğuna göre dengeler. Asla yalnızca net kâra göre optimize etmeyin.</li>
+    <li><strong>Parametreler:</strong> önemli olan iki üç girdiyi işaretleyin (uzunluklar, eşikler, stop mesafeleri) ve aralıkları ve adımları gerçekçi tutun.</li>
+    <li><strong>Filtreler:</strong> küçük örneklemdeki şans eseri sonuçlar kazanamasın diye “Toplam işlem ≥ 30” ekleyin.</li>
+    <li><strong>Yöntem:</strong> <em>Bayesçi TPE</em>’yi koruyun; iyi bir sonuca en az backtestle ulaşan odur.</li>
+  </ul>
+
+  <h2>4. Çalıştırın, sonra kararı okuyun</h2>
+  <p><strong>Optimizasyonu başlat</strong>’a basın. Bittiğinde Sonuçlar’ın üstündeki kart önerilen ayarları ve sade bir dille yazılmış bir kararı gösterir. Denemek için <strong>Grafiğe uygula</strong>’ya, geri almak için <strong>Orijinale dön</strong>’e basın. İyi bir sonuç, demo hesapta ileriye dönük bir testi hak eder — henüz gerçek para değil.</p>
+
+  <div class="cta-box">
+    <h3>Aşırı uyum kontrollerini ve paralel backtestleri mi istiyorsunuz?</h3>
+    <p>Pro; plato kontrolünü, Monte Carlo’yu, örneklem dışı testi, sınırsız döngüyü ve aynı anda birkaç backtesti ekler. 7 günlük ücretsiz denemeyle başlar — bitmeden iptal ederseniz hiçbir şey ödemezsiniz.</p>
+    <a class="btn" href="https://pharaohsphinx24.gumroad.com/l/optimizer">Ücretsiz denemeyi başlat</a>
+  </div>
+
+  <h2>Çalıştırmadan önce</h2>
+  <p>TradingView’in kuralları, harici yazılım, komut dosyası, bot ve eklentilerle optimizasyona izin verilmediğini söyler ve TradingView bu nedenle hesapları askıya alabilir (<a href="https://www.tradingview.com/support/solutions/43000674726-why-is-my-account-banned-due-to-suspicious-activity/" rel="noopener">TradingView yardım makalesi</a>). Bu eklentiyi kullanmak bu riski kendi hesabınıza taşır, bu yüzden önce bunu tartın.</p>
+
+  <hr>
+  <p>Optimizasyonda yeni misiniz? <a href="/tr/optimize-without-overfitting">Bir Pine Script stratejisini aşırı uydurmadan optimize etmek</a> rehberini okuyun — gerçek bir avantajı şanslı bir backtestten ayıran dört kontrol.</p>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · TradingView Inc. ile bağlantılı değildir · Yatırım tavsiyesi değildir.</div>
+  <div><a href="/tr/">Ana sayfa</a> · <a href="/privacy/tr">Gizlilik</a></div>
+</div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+</body>
+</html>
