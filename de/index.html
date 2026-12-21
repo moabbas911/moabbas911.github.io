@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Strategy Optimizer für TradingView — kostenloser Optimierer für Pine-Script-Strategien</title>
+<meta name="description" content="Kostenlose Chrome-Erweiterung, die die Eingaben jeder Pine-Strategie auf TradingView nach jeder Kennzahl des Strategietesters optimiert — bayessche Suche, parallele Backtests und Prüfungen auf Überanpassung, bevor Sie einem Ergebnis vertrauen.">
+<link rel="canonical" href="https://moabbas911.github.io/de/">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trading Strategy Optimizer für TradingView">
+<meta property="og:description" content="Finden Sie bessere Einstellungen für Ihre Pine-Strategie — und finden Sie heraus, ob sie echt sind. Kostenlose Chrome-Erweiterung.">
+<meta property="og:url" content="https://moabbas911.github.io/de/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://moabbas911.github.io/assets/og-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trading Strategy Optimizer for TradingView", "applicationCategory": "FinanceApplication", "operatingSystem": "Chrome", "inLanguage": "de", "description": "Chrome-Erweiterung, die die Eingaben von Pine-Strategien auf TradingView mit bayesscher Suche, parallelen Backtests und Prüfungen auf Überanpassung optimiert.", "url": "https://moabbas911.github.io/de/", "downloadUrl": "https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=de", "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro (monthly)", "price": "10.89", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro (yearly)", "price": "108.92", "priceCurrency": "USD"}]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/de/"><img src="/assets/logo.png" alt=""><span>Trading Strategy Optimizer<small>für TradingView</small></span></a>
+  <nav>
+    <a href="#how">So funktioniert’s</a>
+    <a href="#plans">Kostenlos &amp; Pro</a>
+    <a href="/de/optimize-without-overfitting">Leitfaden</a>
+    <a href="#faq">FAQ</a>
+    <details class="lang"><summary title="Sprache" aria-label="Sprache"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>DE</span></summary><div class="menu"><a href="/" hreflang="en" lang="en">English</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></div></details>
+    <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=de&amp;utm_source=site&amp;utm_medium=nav">Zu Chrome hinzufügen</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Kostenlose Chrome-Erweiterung · Pine-Script-Strategien</p>
+    <h1>Finden Sie bessere Einstellungen für Ihre Strategie — und finden Sie heraus, ob sie echt sind.</h1>
+    <p class="lead">Trading Strategy Optimizer führt Backtests der Strategie aus, die bereits auf Ihrem TradingView-Chart liegt, durchsucht ihre Eingaben für Sie und prüft den Sieger dann auf Überanpassung, bevor Sie ihm vertrauen.</p>
+    <div class="cta">
+      <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=de&amp;utm_source=site&amp;utm_medium=hero">Zu Chrome hinzufügen — kostenlos</a>
+      <a class="btn ghost" href="/de/optimize-without-overfitting">Leitfaden lesen</a>
+    </div>
+    <p class="fine">Kein Konto, keine Registrierung. Pro hat eine 7-tägige kostenlose Testphase, danach 10,89 US$ im Monat.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="shot"><img src="/assets/panel-results-de.jpg" width="1440" height="660" alt="Das Optimierer-Panel auf einem TradingView-Chart mit den empfohlenen Einstellungen und der Plateau-, Monte-Carlo- und Out-of-Sample-Prüfung"></div>
+    <figcaption class="caption">Das Panel auf einem Test-Chart mit synthetischen Daten — kein Handelsergebnis.</figcaption>
+  </figure>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>Von der Strategie zu geprüften Einstellungen in vier Schritten</h2>
+  <p class="sub">Er arbeitet mit der Strategie, die Sie bereits haben. Auf Ihrem Chart ändert sich nichts, bis Sie auf Anwenden drücken.</p>
+  <ol class="steps">
+    <li><b>Öffnen Sie einen Chart mit einer Strategie</b><span>Jede Pine-Strategie, die im Strategietester Ergebnisse zeigt — Ihre eigene oder eine öffentliche.</span></li>
+    <li><b>Legen Sie fest, was „am besten“ heißt</b><span>Jede Kennzahl des Strategietesters oder der risikobereinigte Qualitätswert. Fügen Sie Filter hinzu, etwa „mindestens 30 Trades“.</span></li>
+    <li><b>Wählen Sie die zu durchsuchenden Eingaben</b><span>Haken Sie die Eingaben an, setzen Sie Bereiche und Schrittweiten. Die bayessche Suche findet einen guten Bereich mit weit weniger Backtests, als jede Kombination auszuprobieren.</span></li>
+    <li><b>Lesen Sie das Urteil</b><span>Die empfohlenen Einstellungen kommen mit einer verständlichen Prüfung: Plateau oder Ausreißer, Monte Carlo und ihr Ergebnis auf Daten, die die Suche nie gesehen hat.</span></li>
+  </ol>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Gebaut, damit Sie keine Überanpassung traden</h2>
+  <p class="sub">Das Schwierige am Optimieren ist nicht, die höchste Zahl zu finden. Sondern zu wissen, ob diese Zahl neue Daten übersteht.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">∑</div><h3>Jede Kennzahl des Strategietesters</h3><p>Ranken Sie nach Nettogewinn, Profitfaktor, Sharpe, Drawdown, CAGR/Drawdown oder einer eigenen Formel. Direkt aus dem Bericht von TradingView gelesen.</p></div>
+    <div class="card"><div class="ic">B</div><h3>Bayessche Suche (TPE)</h3><p>Setzt Backtests dort ein, wo gute Einstellungen wahrscheinlich sind, statt blind abzusuchen. Sechs weitere Methoden, darunter Brute Force.</p></div>
+    <div class="card"><div class="ic">≈</div><h3>Plateau-Prüfung</h3><p>Testet die Nachbarn des Siegers erneut. Eine Einstellung, die nur bei einem exakten Wert funktioniert, wird als Ausreißer markiert, nicht als Strategie.</p></div>
+    <div class="card"><div class="ic">⟲</div><h3>Out-of-Sample-Test</h3><p>Hält den jüngsten Teil des Zeitraums zurück, optimiert auf dem Rest und zeigt dann, wie jeder Kandidat auf dem nie gesehenen Teil abgeschnitten hat.</p></div>
+    <div class="card"><div class="ic">≋</div><h3>Monte Carlo</h3><p>Mischt die Reihenfolge der Trades tausende Male neu, um die Spanne der Ergebnisse und Drawdowns zu zeigen, nicht nur den glücklichen Verlauf.</p></div>
+    <div class="card"><div class="ic">∥</div><h3>Parallele Backtests</h3><p>Führt mehrere Backtests gleichzeitig auf Kopien Ihrer Strategie aus (mit zwei etwa 1,9× schneller), entfernt sie danach und stellt Ihre Einstellungen wieder her.</p></div>
+  </div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+  <h2>Kostenlos nutzbar. Pro, wenn Sie mehr brauchen.</h2>
+  <p class="sub">Die kostenlose Version ist ein funktionierender Optimierer, keine Demo. Pro bringt Tempo und die Prüfungen auf Überanpassung.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Kostenlos</h3>
+      <div class="price">0 US$</div>
+      <ul>
+        <li>100 Backtests pro Lauf, einer nach dem anderen</li>
+        <li>Bayessches TPE, Zufallssuche und Brute Force</li>
+        <li>Jede Kennzahl des Strategietesters als Ziel</li>
+        <li>Ein Ergebnisfilter</li>
+        <li>Empfohlene Einstellungen mit einer Früh-gegen-spät-Konsistenzprüfung</li>
+      </ul>
+      <a class="btn ghost" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=de&amp;utm_source=site&amp;utm_medium=plans">Zu Chrome hinzufügen</a>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <div class="price">10,89 US$ <small>/ Monat · oder 108,92 US$ / Jahr</small></div>
+      <ul>
+        <li><b>7 Tage kostenlos testen</b> — vor Ablauf kündigen und Sie zahlen nichts</li>
+        <li>Parallele Backtests (begrenzt durch die Indikatorplätze Ihres TradingView-Tarifs)</li>
+        <li>Unbegrenzte Zyklen und alle sieben Suchmethoden</li>
+        <li>Plateau-Prüfung, Monte Carlo und Out-of-Sample-Test</li>
+        <li>Bis zu 12 Filter, gespeicherte Einstellungen, CSV/JSON-Exporte</li>
+        <li>Eine Lizenz für bis zu 3 Browser</li>
+      </ul>
+      <a class="btn" href="https://pharaohsphinx24.gumroad.com/l/optimizer">Kostenlose Testphase starten</a>
+    </div>
+  </div>
+  <p class="fine">Installieren Sie zuerst die kostenlose Erweiterung; der Pro-Lizenzschlüssel schaltet sie frei. Zahlungen und Testphase laufen über Gumroad.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Fragen</h2>
+  <details><summary>Ist das für mein TradingView-Konto sicher?</summary>
+    <p>Seien Sie sich des Risikos bewusst. Die Regeln von TradingView besagen, dass das Optimieren von Strategien über externe Software, Skripte, Bots und Erweiterungen nicht erlaubt ist, und TradingView kann dafür Konten sperren (<a href="https://www.tradingview.com/support/solutions/43000674726-why-is-my-account-banned-due-to-suspicious-activity/" rel="noopener">Hilfeartikel von TradingView</a>). Diese Erweiterung führt Backtests für Sie aus, ihre Nutzung birgt dieses Risiko also für Ihr eigenes Konto. Wägen Sie es ab, bevor Sie sie starten.</p></details>
+  <details><summary>Braucht sie meinen TradingView-Login oder sendet sie meine Strategie irgendwohin?</summary>
+    <p>Nein. Sie arbeitet in dem Chart, den Sie ohnehin geöffnet haben. Sie hat kein Konto, keine Analyse und kein Tracking; Ihre Strategien, Einstellungen und Ergebnisse bleiben in Ihrem Browser. Der einzige Server, den sie kontaktiert, ist die Lizenzprüfung von Gumroad, und nur wenn Sie einen Pro-Schlüssel eingeben. <a href="/privacy/de">Datenschutzerklärung</a>.</p></details>
+  <details><summary>Welchen TradingView-Tarif brauche ich?</summary>
+    <p>Jeden Tarif, in dem Ihre Strategie im Strategietester Ergebnisse zeigt. Parallele Backtests belegen zusätzliche Indikatorplätze, wie viele gleichzeitig laufen, hängt also von Ihrem Tarif ab.</p></details>
+  <details><summary>Werden die optimierten Einstellungen Geld verdienen?</summary>
+    <p>Das kann niemand versprechen. Ein Backtest ist eine Hypothese, keine Erfolgsbilanz. Die Prüfungen sagen Ihnen, ob ein Ergebnis wahrscheinlich Glück ist; der ehrliche nächste Schritt nach einem sauberen Ergebnis ist ein Vorwärtstest auf einem Demokonto. Nichts hier ist eine Anlageberatung.</p></details>
+  <details><summary>Wie funktioniert die kostenlose Testphase?</summary>
+    <p>Starten Sie sie auf der Pro-Seite oder über die Pro-Schaltfläche im Panel. Gumroad fragt nach einer Karte; es wird nichts abgebucht, wenn Sie vor Ablauf der 7 Tage kündigen, und Pro endet dann mit der Testphase.</p></details>
+  <details><summary>In welchen Browsern funktioniert sie?</summary>
+    <p>Chrome 111 oder neuer. Andere Chromium-Browser, die aus dem Chrome Web Store installieren, funktionieren meist ebenfalls.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Nicht mit TradingView Inc. verbunden, nicht von ihr unterstützt oder gesponsert · Keine Anlageberatung.</div>
+  <div><a href="/de/start">Schnellstart</a> · <a href="/de/optimize-without-overfitting">Leitfaden</a> · <a href="/privacy/de">Datenschutz</a></div>
+</div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+</body>
+</html>
