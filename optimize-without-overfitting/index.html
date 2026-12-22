@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to optimize a Pine Script strategy without overfitting it | Trading Strategy Optimizer</title>
-<meta name="description" content="Most TradingView strategy optimization produces a curve-fit. How to search Pine Script inputs efficiently and check the winner with a plateau test, Monte Carlo and an out-of-sample test before you trust it.">
+<title>How to Optimize a Pine Script Strategy Without Overfitting</title>
+<meta name="description" content="Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.">
 <link rel="canonical" href="https://moabbas911.github.io/optimize-without-overfitting/">
 <link rel="alternate" hreflang="en" href="https://moabbas911.github.io/optimize-without-overfitting/">
 <link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/optimize-without-overfitting">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/", "description": "Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.", "image": "https://moabbas911.github.io/assets/og.jpg", "dateModified": "2026-12-22"}
 </script>
 </head>
 <body>
@@ -86,7 +86,7 @@
 <p>In the Optimizer this is the "Out-of-sample test" option: it scores every candidate only on the in-sample part and reports each one's result on the held-out part, so you can see at a glance whether the ranking survives contact with unseen data. If you do it by hand, the discipline is the same — just never tune against the held-out slice, not even once, or it stops being held-out.</p>
 <div class="cta-box">
   <h3>Do steps 1–7 on the strategy already on your chart</h3>
-  <p>Trading Strategy Optimizer is a free Chrome extension for TradingView: Bayesian search, a plateau check, Monte Carlo and an out-of-sample test, with a plain-language verdict.</p>
+  <p>Trading Strategy Optimizer is a Chrome extension for TradingView. The free version runs the Bayesian search with a minimum-trades filter. Pro adds the plateau check, Monte Carlo and the out-of-sample test, and starts with a 7-day free trial.</p>
   <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide-box">Add to Chrome — it's free</a>
 </div>
 <h2>Step 4 — Stress-test the winner</h2>
@@ -120,7 +120,7 @@
 <p>Skip steps 4–7 and you don't have a strategy — you have a story your backtest told you.</p>
 <hr />
 <p><em>A note on tools and rules:</em> TradingView's own rules say that optimizing strategies through external software, scripts, bots and extensions is not allowed, and that it can suspend accounts for it. Any extension that automates backtests — including the one linked here — carries that risk to your TradingView account, so weigh it and read the tool's own warning before you run it. Nothing here is financial advice. Backtested results are historical and do not predict future performance.</p>
-<p><em>The <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a> is free to install and does everything in steps 1–7 on the strategy already on your chart.</em></p>
+<p><em>The <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a> is free to install and covers steps 1–3 on the strategy already on your chart. Steps 4–7 need Pro, which starts with a 7-day free trial.</em></p>
 </main>
 
 <footer><div class="wrap">
