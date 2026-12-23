@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/", "description": "Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.", "image": "https://moabbas911.github.io/assets/og.jpg", "dateModified": "2026-12-22"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/", "description": "Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.", "image": "https://moabbas911.github.io/assets/og.jpg", "dateModified": "2026-12-23"}
 </script>
 </head>
 <body>
@@ -43,10 +43,10 @@
 <main class="article">
   <p class="eyebrow">Guide</p>
   <h1>How to optimize a Pine Script strategy without overfitting it</h1>
-  <p class="meta">Ai.Contento · 21 December 2026 · 7-minute read</p>
+  <p class="meta">Ai.Contento · 21 December 2026 · 8-minute read</p>
 <p>Most people who "optimize" a TradingView strategy end up with a worse one. They open the strategy's Settings, try a length of 14, then 15, then 20, watch the net profit climb, and stop at the number that looks best. What they've actually done is find the one setting that fit the noise in that exact slice of history. Run it forward and it falls apart.</p>
 <p>This is the single most common way retail systematic traders lose money on a strategy that "backtested great." This guide is about doing it properly: searching the parameter space efficiently, and — the part almost everyone skips — checking whether the winner is real before you trust it.</p>
-<p>The examples use the <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a>, a free Chrome extension, because it automates both halves. But the ideas apply whatever you use, including doing it by hand.</p>
+<p>The examples use the <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a>, a free TradingView strategy optimizer for Chrome, because it automates both halves. But the ideas apply whatever you use, including doing it by hand.</p>
 <h2>What overfitting actually is</h2>
 <p>A strategy has parameters — a fast EMA length, a slow EMA length, a stop distance, an RSI threshold. Each combination produces a different backtest. When you search hundreds or thousands of combinations and keep the best one, you are running a large number of trials against a single dataset. Some combinations will look excellent purely by luck, the same way that if you flip enough coins, one will come up heads ten times in a row.</p>
 <p>The more combinations you try, the more certain you are to find a lucky one. That is the cruel twist: <strong>the harder you optimize, the more overfit your result tends to be</strong> — unless you actively defend against it.</p>
@@ -89,6 +89,16 @@
   <p>Trading Strategy Optimizer is a Chrome extension for TradingView. The free version runs the Bayesian search with a minimum-trades filter. Pro adds the plateau check, Monte Carlo and the out-of-sample test, and starts with a 7-day free trial.</p>
   <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide-box">Add to Chrome — it's free</a>
 </div>
+<h2>A test you can repeat: 40 settings on random prices</h2>
+<p>To see how easily a search fools you, we ran one where there was nothing to find. We made 1,000 price charts out of pure random numbers and tried the same 40 moving-average crossover settings on each. We kept the setting that made the most on the first 70% of the chart, then ran it once on the last 30%.</p>
+<div class="tbl"><table>
+<thead><tr><th>The best of 40 settings</th><th>On the part it was picked on</th><th>On the held-back part</th></tr></thead>
+<tbody>
+<tr><td>Middle result (median)</td><td>+21%</td><td>−5%</td></tr>
+<tr><td>Charts where it made money</td><td>76%</td><td>38%</td></tr>
+</tbody></table></div>
+<p>On three charts out of four the search found a setting that made money, on prices that no strategy can predict. On the held-back part, most of those winners lost. That is why a good backtest on its own tells you so little, and why step 3 matters more than which search method you use.</p>
+<p class="fine">Method: 1,500 daily bars per chart after a 200-bar warm-up, no trend, 1.5% daily volatility. Long when the fast average is above the slow one, otherwise out of the market. Fast lengths 5 to 50, slow lengths 60 to 200, no trading costs. These are simulated prices, not market results.</p>
 <h2>Step 4 — Stress-test the winner</h2>
 <p>A single backtest is one path through history. Two cheap checks tell you how much of the result is luck:</p>
 <ul>
@@ -106,7 +116,7 @@
 </ul>
 <p>Only a result that passes all four is worth taking further. And even then, the honest ceiling on any backtest is: <em>this is worth forward-testing.</em> Not "this is profitable." A backtest is a hypothesis, not a track record.</p>
 <p><strong>The next step after a clean optimization is always a forward test on a demo account, not live money.</strong> Anyone — or any tool — that tells you a backtest means you're ready to trade real capital is selling you something.</p>
-<h2>A quick checklist</h2>
+<h2>Checklist: finding the best parameters for a Pine Script strategy</h2>
 <ol>
 <li>Pick a risk-adjusted objective (not net profit). Set a minimum-trades filter.</li>
 <li>Use realistic ranges and step sizes.</li>
