@@ -165,3 +165,18 @@ footer a { color: var(--dim); }
 .article th, .article td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .article th { color: var(--text); font-weight: 600; }
 .article p.fine { font-size: 14px; color: var(--mute); }
+
+/* phones and tablets: send the store link to a computer (links.js) */
+.fine.phone-note { color: var(--text); font-size: 14.5px; }
+dialog.send { width: min(400px, calc(100vw - 32px)); margin: auto; padding: 24px 20px 14px; border: 1px solid var(--line); border-radius: 16px;
+  background: var(--panel); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+dialog.send::backdrop { background: rgba(5,7,18,.72); }
+dialog.send h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; }
+dialog.send p { margin: 0 0 18px; color: var(--dim); }
+dialog.send .btn { display: flex; width: 100%; justify-content: center; margin: 0 0 10px; font-family: inherit; line-height: 1.4; text-align: center; }
+dialog.send .link { display: block; width: 100%; margin: 0 0 10px; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--raised); color: var(--text); font: inherit; }
+dialog.send .link[hidden] { display: none; }
+dialog.send .last { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 4px 0 0; font-size: 14.5px; }
+dialog.send .last a, dialog.send .last button { padding: 10px 4px; }
+dialog.send .last button { border: 0; background: none; color: var(--dim); font: inherit; cursor: pointer; }
