@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Eine Pine-Script-Strategie optimieren, ohne sie zu überanpassen", "inLanguage": "de", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/de/optimize-without-overfitting", "description": "TradingView-Strategien optimieren ohne Überanpassung: ein Ziel wählen, aktuelle Daten zurückhalten, dann Plateau-Test und Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-de.jpg", "dateModified": "2026-12-22"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Eine Pine-Script-Strategie optimieren, ohne sie zu überanpassen", "inLanguage": "de", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/de/optimize-without-overfitting", "description": "TradingView-Strategien optimieren ohne Überanpassung: ein Ziel wählen, aktuelle Daten zurückhalten, dann Plateau-Test und Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-de.jpg", "dateModified": "2026-12-26"}
 </script>
 </head>
 <body>
@@ -96,7 +96,7 @@
 <li><strong>Plateau-Prüfung.</strong> Lassen Sie die direkten Nachbarn des Siegers erneut laufen (16 und 18 um eine siegreiche 17 und so weiter). Schneiden sie auch gut ab, sind Sie auf einem Plateau — gut. Ist der Sieger ein einsamer Ausreißer zwischen Verlierern, ist er fast sicher ein Zufallstreffer. Das ist die wichtigste Robustheitsprüfung und die einfachste von Hand.</li>
 <li><strong>Monte Carlo.</strong> Mischen Sie die Reihenfolge der Trades der Strategie tausende Male neu und betrachten Sie die Spanne der Ergebnisse. Bleiben die meisten Neumischungen profitabel und die Drawdowns erträglich, hängt das Ergebnis nicht an einer glücklichen Abfolge. Fliegt ein nennenswerter Anteil auseinander, war die gesehene Kapitalkurve der gute Zug.</li>
 </ul>
-<p>Der Optimizer macht beides aus der Trade-Liste ohne zusätzliche Backtests, aber eine Plateau-Prüfung schaffen Sie von Hand in fünf Minuten, und sie lohnt sich jedes Mal.</p>
+<p>Der Optimizer übernimmt beides: Monte Carlo anhand der Trade-Liste und die Plateau-Prüfung, indem er auch die Nachbarwerte backtestet. Eine Plateau-Prüfung schaffen Sie auch von Hand in fünf Minuten, und sie lohnt sich jedes Mal.</p>
 <h2>Schritt 5 — Das Urteil ehrlich lesen</h2>
 <p>Fassen Sie die Prüfungen zusammen:</p>
 <ul>
