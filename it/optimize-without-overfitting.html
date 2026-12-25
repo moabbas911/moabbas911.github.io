@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Come ottimizzare una strategia Pine Script senza overfitting", "inLanguage": "it", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/it/optimize-without-overfitting", "description": "Ottimizza una strategia TradingView senza overfitting: un solo obiettivo, dati recenti messi da parte, poi test di plateau e Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-it.jpg", "dateModified": "2026-12-22"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Come ottimizzare una strategia Pine Script senza overfitting", "inLanguage": "it", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/it/optimize-without-overfitting", "description": "Ottimizza una strategia TradingView senza overfitting: un solo obiettivo, dati recenti messi da parte, poi test di plateau e Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-it.jpg", "dateModified": "2026-12-26"}
 </script>
 </head>
 <body>
@@ -96,7 +96,7 @@
 <li><strong>Verifica di plateau.</strong> Riesegui i vicini immediati del vincitore (16 e 18 attorno a un 17 vincente, e così via). Se vanno bene anche loro, sei su un plateau — buon segno. Se il vincitore è un picco isolato circondato da perdenti, è quasi certamente un caso fortunato. È il controllo di robustezza più importante e il più facile da fare a mano.</li>
 <li><strong>Monte Carlo.</strong> Rimescola l’ordine delle operazioni della strategia migliaia di volte e guarda la gamma dei risultati. Se la maggior parte dei rimescolamenti resta in utile e i drawdown restano sopportabili, il risultato non dipende da una sequenza fortunata. Se una quota rilevante dei rimescolamenti salta, la curva del capitale che hai visto era l’estrazione buona.</li>
 </ul>
-<p>L’Optimizer fa entrambi a partire dall’elenco delle operazioni, senza backtest aggiuntivi, ma una verifica di plateau a mano richiede cinque minuti e vale la pena ogni volta.</p>
+<p>L’Optimizer fa entrambi per te: Monte Carlo a partire dall’elenco delle operazioni, la verifica di plateau facendo il backtest dei valori vicini. Puoi fare una verifica di plateau anche a mano in cinque minuti, e vale la pena ogni volta.</p>
 <h2>Passaggio 5 — Leggi il verdetto con onestà</h2>
 <p>Metti insieme i controlli:</p>
 <ul>
