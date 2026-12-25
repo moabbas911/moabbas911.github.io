@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo hacer backtesting en TradingView gratis, paso a paso</title>
+<meta name="description" content="Haz backtesting gratis en TradingView: añade una estrategia, pon tus costes reales, lee el informe y evita los errores que maquillan el resultado.">
+<link rel="canonical" href="https://moabbas911.github.io/es/backtest-tradingview">
+<link rel="alternate" hreflang="en" href="https://moabbas911.github.io/backtest-tradingview/">
+<link rel="alternate" hreflang="fr" href="https://moabbas911.github.io/fr/backtest-tradingview">
+<link rel="alternate" hreflang="de" href="https://moabbas911.github.io/de/backtest-tradingview">
+<link rel="alternate" hreflang="es" href="https://moabbas911.github.io/es/backtest-tradingview">
+<link rel="alternate" hreflang="pt-BR" href="https://moabbas911.github.io/pt/backtest-tradingview">
+<link rel="alternate" hreflang="it" href="https://moabbas911.github.io/it/backtest-tradingview">
+<link rel="alternate" hreflang="tr" href="https://moabbas911.github.io/tr/backtest-tradingview">
+<link rel="alternate" hreflang="x-default" href="https://moabbas911.github.io/backtest-tradingview/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo hacer backtesting de una estrategia en TradingView">
+<meta property="og:description" content="Los clics, los costes que hay que poner y cómo leer el informe sin engañarte.">
+<meta property="og:url" content="https://moabbas911.github.io/es/backtest-tradingview">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://moabbas911.github.io/assets/og-es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script src="/links.js" defer></script>
+<style>@media (max-width: 560px) { .article .tbl th, .article .tbl td { padding: 9px 6px; font-size: 14px; } .article .tbl th:first-child, .article .tbl td:first-child { padding-left: 0; } }</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo hacer backtesting de una estrategia en TradingView", "inLanguage": "es", "datePublished": "2026-12-26", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/es/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/es/backtest-tradingview", "description": "Haz backtesting gratis en TradingView: añade una estrategia, pon tus costes reales, lee el informe y evita los errores que maquillan el resultado.", "image": "https://moabbas911.github.io/assets/og-es.jpg", "dateModified": "2026-12-26"}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/es/"><img src="/assets/logo.png" alt="Trading Strategy Optimizer"><span>Trading Strategy Optimizer<small>para TradingView</small></span></a>
+  <nav>
+    <a href="/es/#how">Cómo funciona</a>
+    <a href="/es/#plans">Gratis y Pro</a>
+    <details class="lang"><summary title="Idioma" aria-label="Idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>ES</span></summary><div class="menu"><a href="/backtest-tradingview/" hreflang="en" lang="en">English</a><a href="/fr/backtest-tradingview" hreflang="fr" lang="fr">Français</a><a href="/de/backtest-tradingview" hreflang="de" lang="de">Deutsch</a><a href="/es/backtest-tradingview" hreflang="es" lang="es" aria-current="page">Español</a><a href="/pt/backtest-tradingview" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/it/backtest-tradingview" hreflang="it" lang="it">Italiano</a><a href="/tr/backtest-tradingview" hreflang="tr" lang="tr">Türkçe</a></div></details>
+    <a class="btn small" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=es&amp;utm_source=site&amp;utm_medium=nav">Añadir a Chrome</a>
+  </nav>
+</div></header>
+
+<main class="article">
+  <p class="eyebrow">Guía</p>
+  <h1>Cómo hacer backtesting de una estrategia en TradingView</h1>
+  <p class="meta">Ai.Contento · 26 de diciembre de 2026 · 7 minutos de lectura</p>
+<p>Abre un gráfico en TradingView, haz clic en <strong>Indicadores</strong> y añade algo de la lista <strong>Estrategias</strong>. Debajo del gráfico se abre el <strong>informe de estrategia</strong> con la ganancia o la pérdida, la mayor caída por el camino y todas las operaciones. Funciona con el plan gratuito y no hace falta escribir código.</p>
+<p>Conseguir un número lleva un minuto. Conseguir un número del que te puedas fiar pide algo más de cuidado: salvo que alguien lo cambie, TradingView hace la prueba sin comisión ni slippage, y solo con el histórico que carga tu plan. Esta guía explica las dos cosas.</p>
+<figure style="margin:28px 0 8px"><div class="shot"><svg viewBox="0 0 760 440" role="img" aria-label="Esquema de un gráfico de TradingView: el botón Indicadores en la barra superior, el nombre de la estrategia con su engranaje en el gráfico y el informe de estrategia debajo" style="display:block;width:100%;height:auto" font-family="inherit"><rect width="760" height="440" fill="#12162E"/><rect width="760" height="66" fill="#191E3D"/><path d="M0 66H760M0 292H760" stroke="#262C55" stroke-width="2"/><rect x="22" y="26" width="92" height="14" rx="7" fill="#3A4275"/><rect x="132" y="26" width="34" height="14" rx="7" fill="#2B3263"/><rect x="180" y="26" width="34" height="14" rx="7" fill="#2B3263"/><rect x="560" y="26" width="60" height="14" rx="7" fill="#2B3263"/><rect x="640" y="26" width="96" height="14" rx="7" fill="#2B3263"/><path d="M36.0 235.4V265.1" stroke="#7079B0" stroke-width="2"/><rect x="30.0" y="246.0" width="12" height="8.9" rx="1.5" fill="#7079B0"/><path d="M62.6 227.5V261.3" stroke="#34D399" stroke-width="2"/><rect x="56.6" y="235.3" width="12" height="19.7" rx="1.5" fill="#34D399"/><path d="M89.2 226.8V239.8" stroke="#34D399" stroke-width="2"/><rect x="83.2" y="230.8" width="12" height="4.5" rx="1.5" fill="#34D399"/><path d="M115.8 218.7V237.4" stroke="#34D399" stroke-width="2"/><rect x="109.8" y="223.4" width="12" height="7.4" rx="1.5" fill="#34D399"/><path d="M142.4 198.1V232.1" stroke="#34D399" stroke-width="2"/><rect x="136.4" y="201.8" width="12" height="21.7" rx="1.5" fill="#34D399"/><path d="M169.0 186.5V210.6" stroke="#34D399" stroke-width="2"/><rect x="163.0" y="193.6" width="12" height="8.2" rx="1.5" fill="#34D399"/><path d="M195.6 179.8V202.9" stroke="#34D399" stroke-width="2"/><rect x="189.6" y="183.3" width="12" height="10.3" rx="1.5" fill="#34D399"/><path d="M222.2 172.6V191.3" stroke="#34D399" stroke-width="2"/><rect x="216.2" y="180.8" width="12" height="3.0" rx="1.5" fill="#34D399"/><path d="M248.8 174.9V200.4" stroke="#7079B0" stroke-width="2"/><rect x="242.8" y="180.8" width="12" height="10.5" rx="1.5" fill="#7079B0"/><path d="M275.4 183.8V201.6" stroke="#7079B0" stroke-width="2"/><rect x="269.4" y="191.3" width="12" height="3.0" rx="1.5" fill="#7079B0"/><path d="M302.0 189.7V200.3" stroke="#7079B0" stroke-width="2"/><rect x="296.0" y="193.4" width="12" height="3.0" rx="1.5" fill="#7079B0"/><path d="M328.6 185.8V214.0" stroke="#7079B0" stroke-width="2"/><rect x="322.6" y="193.6" width="12" height="13.9" rx="1.5" fill="#7079B0"/><path d="M355.2 203.0V223.2" stroke="#7079B0" stroke-width="2"/><rect x="349.2" y="207.5" width="12" height="11.3" rx="1.5" fill="#7079B0"/><path d="M381.8 209.3V223.9" stroke="#7079B0" stroke-width="2"/><rect x="375.8" y="218.8" width="12" height="3.0" rx="1.5" fill="#7079B0"/><path d="M408.4 208.9V222.6" stroke="#34D399" stroke-width="2"/><rect x="402.4" y="212.7" width="12" height="6.6" rx="1.5" fill="#34D399"/><path d="M435.0 189.5V222.3" stroke="#34D399" stroke-width="2"/><rect x="429.0" y="197.1" width="12" height="15.6" rx="1.5" fill="#34D399"/><path d="M461.6 177.3V202.4" stroke="#34D399" stroke-width="2"/><rect x="455.6" y="183.3" width="12" height="13.8" rx="1.5" fill="#34D399"/><path d="M488.2 159.4V190.7" stroke="#34D399" stroke-width="2"/><rect x="482.2" y="168.7" width="12" height="14.6" rx="1.5" fill="#34D399"/><path d="M514.8 148.6V177.9" stroke="#34D399" stroke-width="2"/><rect x="508.8" y="152.5" width="12" height="16.2" rx="1.5" fill="#34D399"/><path d="M541.4 141.9V157.4" stroke="#34D399" stroke-width="2"/><rect x="535.4" y="151.5" width="12" height="3.0" rx="1.5" fill="#34D399"/><path d="M568.0 139.7V159.2" stroke="#34D399" stroke-width="2"/><rect x="562.0" y="150.0" width="12" height="3.0" rx="1.5" fill="#34D399"/><path d="M594.6 145.7V167.9" stroke="#7079B0" stroke-width="2"/><rect x="588.6" y="150.0" width="12" height="7.1" rx="1.5" fill="#7079B0"/><path d="M621.2 143.7V160.3" stroke="#34D399" stroke-width="2"/><rect x="615.2" y="150.0" width="12" height="7.1" rx="1.5" fill="#34D399"/><path d="M647.8 141.5V163.3" stroke="#7079B0" stroke-width="2"/><rect x="641.8" y="150.0" width="12" height="3.0" rx="1.5" fill="#7079B0"/><path d="M674.4 141.9V162.2" stroke="#7079B0" stroke-width="2"/><rect x="668.4" y="152.5" width="12" height="3.0" rx="1.5" fill="#7079B0"/><path d="M701.0 145.9V169.3" stroke="#7079B0" stroke-width="2"/><rect x="695.0" y="154.9" width="12" height="8.6" rx="1.5" fill="#7079B0"/><path d="M727.6 157.5V176.2" stroke="#7079B0" stroke-width="2"/><rect x="721.6" y="163.5" width="12" height="8.1" rx="1.5" fill="#7079B0"/><path d="M115.8 243.4l8 12h-16z" fill="#22D3EE"/><path d="M461.6 208.4l8 12h-16z" fill="#22D3EE"/><path d="M275.4 177.8l8 -12h-16z" fill="#FBBF24"/><path d="M701.0 139.9l8 -12h-16z" fill="#FBBF24"/><rect x="252" y="14" width="178" height="42" rx="10" fill="#0B0E1F" stroke="#22D3EE" stroke-width="2"/><text x="268" y="43" font-size="24" font-weight="650" fill="#E4E7F5">Indicadores</text><circle cx="252" cy="14" r="16" fill="#4F46E5" stroke="#12162E" stroke-width="3"/><text x="252" y="21" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">1</text><rect x="28" y="86" width="319" height="42" rx="10" fill="#0B0E1F" stroke="#22D3EE" stroke-width="2"/><text x="44" y="115" font-size="24" font-weight="650" fill="#E4E7F5">Supertrend Strategy</text><g fill="#22D3EE"><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(0 320.9 107.0)"/><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(45 320.9 107.0)"/><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(90 320.9 107.0)"/><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(135 320.9 107.0)"/><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(180 320.9 107.0)"/><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(225 320.9 107.0)"/><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(270 320.9 107.0)"/><rect x="318.3" y="95.0" width="5.2" height="6" rx="1" transform="rotate(315 320.9 107.0)"/></g><circle cx="320.9" cy="107" r="6.6" fill="none" stroke="#22D3EE" stroke-width="4"/><circle cx="28" cy="86" r="16" fill="#4F46E5" stroke="#12162E" stroke-width="3"/><text x="28" y="93" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">2</text><rect x="28" y="312" width="309" height="42" rx="10" fill="#0B0E1F" stroke="#22D3EE" stroke-width="2"/><text x="44" y="341" font-size="24" font-weight="650" fill="#E4E7F5">Informe de estrategia</text><circle cx="28" cy="312" r="16" fill="#4F46E5" stroke="#12162E" stroke-width="3"/><text x="28" y="319" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">3</text><rect x="412" y="318" width="55" height="9" rx="4.5" fill="#2B3263"/><rect x="412" y="336" width="92" height="14" rx="7" fill="#3A4275"/><rect x="528" y="318" width="44" height="9" rx="4.5" fill="#2B3263"/><rect x="528" y="336" width="74" height="14" rx="7" fill="#3A4275"/><rect x="644" y="318" width="50" height="9" rx="4.5" fill="#2B3263"/><rect x="644" y="336" width="84" height="14" rx="7" fill="#3A4275"/><path d="M28.0 420.0L53.2 420.1L78.4 421.9L103.6 424.0L128.8 424.0L154.0 424.0L179.2 424.0L204.4 415.8L229.6 413.7L254.8 418.3L280.0 418.8L305.2 422.8L330.4 415.8L355.6 413.8L380.8 408.6L406.0 407.6L431.2 407.1L456.4 398.7L481.6 393.1L506.8 388.4L532.0 392.6L557.2 394.8L582.4 388.4L607.6 391.0L632.8 384.3L658.0 384.3L683.2 377.5L708.4 372.0L733.6 375.6L733.6 440L28 440z" fill="#22D3EE" opacity=".12"/><path d="M28.0 420.0L53.2 420.1L78.4 421.9L103.6 424.0L128.8 424.0L154.0 424.0L179.2 424.0L204.4 415.8L229.6 413.7L254.8 418.3L280.0 418.8L305.2 422.8L330.4 415.8L355.6 413.8L380.8 408.6L406.0 407.6L431.2 407.1L456.4 398.7L481.6 393.1L506.8 388.4L532.0 392.6L557.2 394.8L582.4 388.4L607.6 391.0L632.8 384.3L658.0 384.3L683.2 377.5L708.4 372.0L733.6 375.6" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linejoin="round"/></svg></div><figcaption class="caption" style="font-size:14px">1. Añade una estrategia desde Indicadores. 2. El engranaje abre sus ajustes. 3. El informe de estrategia.</figcaption></figure>
+<h2>Lo que necesitas</h2>
+<ul>
+<li><strong>Un ordenador</strong> con TradingView abierto en el navegador o en su aplicación de escritorio.</li>
+<li><strong>Una estrategia, no un indicador.</strong> Los dos son scripts que se añaden al gráfico, pero solo una estrategia hace operaciones simuladas. Si añades un indicador, no aparece ningún informe.</li>
+<li><strong>Cualquier plan.</strong> El gratuito basta para empezar. Los de pago cargan más histórico y muestran más datos.</li>
+</ul>
+<p>Quizá veas también el nombre «Probador de estrategias» (Strategy Tester). Así se llamaba antes el informe de estrategia.</p>
+<h2>Paso 1: Abre el gráfico en el que operarías</h2>
+<p>Elige primero el mercado y la temporalidad. Un backtest solo vale para el gráfico en el que se hizo: un resultado con velas diarias de Bitcoin no dice nada de una acción en velas de 5 minutos.</p>
+<p>Usa velas normales. Los gráficos Heikin Ashi y Renko muestran precios calculados, así que las órdenes simuladas pueden ejecutarse a precios a los que el mercado nunca cotizó.</p>
+<h2>Paso 2: Añade una estrategia</h2>
+<p>Haz clic en <strong>Indicadores</strong>, encima del gráfico, o pulsa la tecla <strong>/</strong>, y abre <strong>Técnicos → Estrategias</strong>. «Supertrend Strategy» va bien para practicar. En <strong>Comunidad</strong> están las que comparten otros traders. Si tienes tu propio código, pégalo en el Editor de Pine y elige <strong>Añadir al gráfico</strong>.</p>
+<p>Unas flechas marcan las operaciones simuladas en el gráfico y el informe se abre debajo. En cada gráfico solo funciona una estrategia a la vez.</p>
+<h2>Paso 3: Pon tus costes reales</h2>
+<p>Casi todo el mundo se salta este paso. Pasa el ratón por el nombre de la estrategia en el gráfico, haz clic en el engranaje y abre la pestaña <strong>Propiedades</strong>:</p>
+<ul>
+<li><strong>Capital inicial:</strong> más o menos lo que pondrías de verdad.</li>
+<li><strong>Tamaño por defecto de la orden:</strong> elige un porcentaje del capital («% de patrimonio neto»). Con una cantidad fija, por ejemplo 1, el resultado depende más del precio del activo que de la estrategia.</li>
+<li><strong>Comisión:</strong> lo que te cobra tu bróker o tu exchange. TradingView la aplica al entrar y otra vez al salir.</li>
+<li><strong>Slippage:</strong> unos pocos ticks, porque una orden real casi nunca se ejecuta justo al precio que querías.</li>
+</ul>
+<p>Los costes pesan más de lo que parece. Imagina una estrategia que gana un 0,15 % por operación antes de costes. Si pagas un 0,05 % al entrar y otro 0,05 % al salir, desaparecen dos tercios de la ganancia.</p>
+<h2>Paso 4: Comprueba cuánto histórico has probado</h2>
+<p>El informe abarca las velas cargadas en tu gráfico. En temporalidades de menos de un día, TradingView carga unas 5.000 con el plan gratuito, 10.000 con Essential y Plus, 20.000 con Premium y 40.000 con Ultimate. En un mercado que nunca cierra, como Bitcoin, eso equivale a:</p>
+<div class="tbl"><table>
+<thead><tr><th>Vela</th><th>Gratis (5.000)</th><th>Essential, Plus (10.000)</th><th>Premium (20.000)</th></tr></thead>
+<tbody>
+<tr><td>5 minutos</td><td>17 días</td><td>5 semanas</td><td>10 semanas</td></tr>
+<tr><td>15 minutos</td><td>7 semanas</td><td>3,5 meses</td><td>7 meses</td></tr>
+<tr><td>1 hora</td><td>7 meses</td><td>14 meses</td><td>2,3 años</td></tr>
+<tr><td>4 horas</td><td>2,3 años</td><td>4,6 años</td><td>9 años</td></tr>
+<tr><td>1 día</td><td>todo el histórico</td><td>todo el histórico</td><td>todo el histórico</td></tr>
+</tbody></table></div>
+<p>Las acciones cotizan menos horas al día, así que el mismo número de velas llega más atrás.</p>
+<p>Es decir, con el plan gratuito un backtest en velas de 5 minutos cubre dos semanas y media. Es demasiado poco para distinguir una buena estrategia de dos buenas semanas. Empieza con velas de 1 hora o más.</p>
+<p>Con Premium y Ultimate también puedes elegir tus propias fechas en la parte de arriba del informe. Eso activa el <strong>Deep Backtesting</strong>, que usa todo el histórico del símbolo, hasta 2 millones de velas. Esas operaciones solo salen en el informe, no en el gráfico.</p>
+<h2>Paso 5: Lee el informe</h2>
+<p>Empieza por estos cuatro números:</p>
+<div class="tbl"><table>
+<thead><tr><th>En el informe</th><th>Qué significa</th><th>Ten en cuenta</th></tr></thead>
+<tbody>
+<tr><td><strong>PyG totales</strong></td><td>Lo que la estrategia ganó o perdió en toda la prueba</td><td>Valen lo que valgan los costes que pusiste</td></tr>
+<tr><td><strong>Caída máx. del capital</strong></td><td>La peor caída desde un máximo</td><td>Habrías tenido que aguantarla, y en real puede ser mayor</td></tr>
+<tr><td><strong>Operaciones rentables</strong></td><td>El porcentaje de operaciones ganadoras</td><td>Con un 70 % de aciertos se puede perder dinero si las pérdidas son mayores</td></tr>
+<tr><td><strong>Factor de ganancias</strong></td><td>Lo ganado dividido entre lo perdido. Por encima de 1 hay ganancia</td><td>Un valor muy alto con pocas operaciones suele ser suerte</td></tr>
+</tbody></table></div>
+<p>Activa también <strong>Comprar y mantener</strong>. Esa línea muestra lo que habrías ganado comprando el primer día sin hacer nada más. Si la estrategia gana menos que eso, con los mismos altibajos, no merece la pena.</p>
+<p>Abre después la lista de operaciones y comprueba cinco o diez a ojo en el gráfico. ¿La entrada está donde dicen las reglas?</p>
+<h2>¿Cuántas operaciones hacen falta?</h2>
+<p>Ningún número hace seguro un backtest, pero sí se puede ver cuánto margen tiene la suerte. Toma una estrategia que en realidad gana la mitad de sus operaciones. En unos 19 de cada 20 informes, su porcentaje de aciertos caería en este margen:</p>
+<div class="tbl"><table>
+<thead><tr><th>Operaciones en el informe</th><th>Aciertos que podrías ver</th></tr></thead>
+<tbody>
+<tr><td>30</td><td>del 33 % al 67 %</td></tr>
+<tr><td>100</td><td>del 40 % al 60 %</td></tr>
+<tr><td>400</td><td>del 45 % al 55 %</td></tr>
+</tbody></table></div>
+<p>Con 30 operaciones, lanzar una moneda puede parecer una estrategia que acierta dos de cada tres veces. Con menos de unas 100, toma cada dato del informe como una estimación aproximada.</p>
+<h2>Cuatro errores que maquillan un backtest</h2>
+<ol>
+<li><strong>Probar un solo tipo de mercado.</strong> Todo lo que solo compra parece brillante en un año de subidas. Asegúrate de que el periodo incluya una caída larga.</li>
+<li><strong>Señales que se mueven después.</strong> Algunos scripts redibujan las señales pasadas cuando ya saben cómo cerró la vela. Se llama «repintado». Apunta unas cuantas operaciones, recarga la página otro día y mira si siguen en el mismo sitio.</li>
+<li><strong>Quedarte con lo mejor de muchos intentos.</strong> Cada ajuste que pruebas es otra oportunidad de acertar por suerte. Probamos 40 ajustes en gráficos hechos con números aleatorios: en tres de cada cuatro, el mejor «ganaba» dinero (<a href="/optimize-without-overfitting/" hreflang="en">ver la prueba, en inglés</a>).</li>
+<li><strong>Pasar directamente a dinero real.</strong> Un buen backtest significa que la idea merece una prueba en una cuenta demo. TradingView trae una: Paper Trading.</li>
+</ol>
+<h2>Probar otros ajustes</h2>
+<p>Con los costes bien puestos, querrás probar una media más larga o un stop más amplio. Esos parámetros están en la misma ventana, junto a las propiedades. Cambia uno cada vez y apunta el resultado. Deja aparte el último cuarto del histórico y prueba ahí tu elección definitiva una sola vez, al final. Nuestra otra guía explica cómo: <a href="/es/optimize-without-overfitting">Cómo optimizar una estrategia de Pine Script sin sobreajustarla</a>.</p>
+<div class="cta-box">
+  <h3>¿Más de unos pocos ajustes que probar?</h3>
+  <p>Trading Strategy Optimizer es una extensión de Chrome para TradingView que hace esos backtests de forma automática, con la estrategia que ya tienes en el gráfico. La versión gratuita hace hasta 100 por ejecución y puede descartar los resultados con muy pocas operaciones. Pro añade pruebas que ayudan a separar un resultado sólido de un golpe de suerte, con 7 días de prueba gratis.</p>
+  <a class="btn" href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=es&amp;utm_source=site&amp;utm_medium=backtest-box">Añadir a Chrome — es gratis</a>
+  <p class="fine" style="margin:14px 0 0">Las normas de TradingView no permiten optimizadores externos. Lee antes la nota del final de esta página.</p>
+</div>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Se puede hacer backtesting gratis en TradingView?</summary>
+<p>Sí. El plan gratuito ejecuta estrategias y muestra los datos principales. Los de pago añaden más histórico en gráficos intradía, datos más detallados, la exportación (desde Essential) y tus propias fechas con Deep Backtesting (desde Premium).</p></details>
+<details><summary>¿Se puede hacer sin programar?</summary>
+<p>Sí. Las estrategias integradas y las de la comunidad no piden código. Para probar tus propias reglas tienen que estar escritas en Pine Script, o puedes recorrer el gráfico vela a vela con Bar Replay y apuntar las operaciones a mano.</p></details>
+<details><summary>¿Y en la aplicación del móvil?</summary>
+<p>La aplicación de TradingView permite añadir estrategias integradas al gráfico. La ayuda de TradingView solo describe el informe de estrategia para el gráfico completo en un ordenador, así que haz allí las pruebas.</p></details>
+<details><summary>¿Por qué el informe de estrategia sale vacío o no aparece?</summary>
+<p>Casi siempre por una de estas razones. Añadiste un indicador, no una estrategia. El capital inicial no llega para comprar una unidad: súbelo o usa un porcentaje del capital. Las condiciones de entrada nunca se dieron en el histórico cargado: prueba una temporalidad mayor. O el script tiene un error, y entonces verás un signo de exclamación rojo junto a su nombre.</p></details>
+<hr />
+<p class="fine">Comprobado en diciembre de 2026 en las páginas de TradingView (en inglés): <a href="https://www.tradingview.com/support/solutions/43000764138-tradingview-strategy-report-how-to-start/" rel="noopener">informe de estrategia</a>, <a href="https://www.tradingview.com/support/solutions/43000480679-historical-intraday-data-bars-and-limits-explained/" rel="noopener">límites del histórico</a>, <a href="https://www.tradingview.com/support/solutions/43000666265-how-deep-backtesting-works/" rel="noopener">Deep Backtesting</a>, <a href="https://www.tradingview.com/pricing/" rel="noopener">planes</a>.</p>
+<p><em>Una nota sobre herramientas y normas:</em> las normas de TradingView dicen que no está permitido optimizar estrategias mediante software, scripts, bots y extensiones externos, y que TradingView puede suspender cuentas por ello. Cualquier extensión que automatice backtests — incluida la que se enlaza aquí — conlleva ese riesgo para tu cuenta de TradingView, así que valóralo y lee la advertencia de la propia herramienta antes de ejecutarla. Nada de esto es asesoramiento financiero. Los resultados de los backtests son históricos y no predicen la rentabilidad futura.</p>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Ai.Contento · Sin relación con TradingView Inc. · No es asesoramiento financiero.</div>
+  <div><a href="/es/">Inicio</a> · <a href="/es/start">Inicio rápido</a> · <a href="/privacy/es">Privacidad</a></div>
+</div></footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+</body>
+</html>
