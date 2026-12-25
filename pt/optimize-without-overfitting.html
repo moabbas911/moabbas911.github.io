@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Como otimizar uma estratégia em Pine Script sem sobreajustá-la", "inLanguage": "pt-BR", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/pt/optimize-without-overfitting", "description": "Otimize uma estratégia do TradingView sem sobreajuste: um só objetivo, dados recentes reservados e testes de platô e Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-pt.jpg", "dateModified": "2026-12-22"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Como otimizar uma estratégia em Pine Script sem sobreajustá-la", "inLanguage": "pt-BR", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/pt/optimize-without-overfitting", "description": "Otimize uma estratégia do TradingView sem sobreajuste: um só objetivo, dados recentes reservados e testes de platô e Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-pt.jpg", "dateModified": "2026-12-26"}
 </script>
 </head>
 <body>
@@ -96,7 +96,7 @@
 <li><strong>Teste de platô.</strong> Rode de novo os vizinhos imediatos do vencedor (16 e 18 em volta de um 17 vencedor, e assim por diante). Se eles também forem bem, você está num platô — bom sinal. Se o vencedor é um pico isolado cercado de perdedores, quase certamente é um acaso. É a verificação de robustez mais importante e a mais fácil de fazer à mão.</li>
 <li><strong>Monte Carlo.</strong> Reembaralhe a ordem das operações da estratégia milhares de vezes e veja a faixa de resultados. Se a maioria dos reembaralhamentos continua lucrativa e os drawdowns continuam suportáveis, o resultado não depende de uma sequência de sorte. Se uma parte relevante dos reembaralhamentos quebra, a curva de capital que você viu foi o sorteio bom.</li>
 </ul>
-<p>O Optimizer faz as duas a partir da lista de operações, sem backtests extras, mas você consegue fazer um teste de platô à mão em cinco minutos, e vale a pena toda vez.</p>
+<p>O Optimizer faz as duas por você: Monte Carlo a partir da lista de operações, e o teste de platô rodando backtests dos valores vizinhos. Você também consegue fazer um teste de platô à mão em cinco minutos, e vale a pena toda vez.</p>
 <h2>Passo 5 — Leia o veredito com honestidade</h2>
 <p>Junte as verificações:</p>
 <ul>
