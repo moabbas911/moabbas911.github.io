@@ -48,6 +48,7 @@
 <p>Most people who "optimize" a TradingView strategy end up with a worse one. They open the strategy's Settings, try a length of 14, then 15, then 20, watch the net profit climb, and stop at the number that looks best. What they've actually done is find the one setting that fit the noise in that exact slice of history. Run it forward and it falls apart.</p>
 <p>This is the single most common way retail systematic traders lose money on a strategy that "backtested great." This guide is about doing it properly: searching the parameter space efficiently, and — the part almost everyone skips — checking whether the winner is real before you trust it.</p>
 <p>The examples use the <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer for TradingView</a>, a free TradingView strategy optimizer for Chrome, because it automates both halves. But the ideas apply whatever you use, including doing it by hand.</p>
+<p>New to backtesting? Start with <a href="/backtest-tradingview/">How to backtest a strategy on TradingView</a>.</p>
 <h2>What overfitting actually is</h2>
 <p>A strategy has parameters — a fast EMA length, a slow EMA length, a stop distance, an RSI threshold. Each combination produces a different backtest. When you search hundreds or thousands of combinations and keep the best one, you are running a large number of trials against a single dataset. Some combinations will look excellent purely by luck, the same way that if you flip enough coins, one will come up heads ten times in a row.</p>
 <p>The more combinations you try, the more certain you are to find a lucky one. That is the cruel twist: <strong>the harder you optimize, the more overfit your result tends to be</strong> — unless you actively defend against it.</p>
@@ -104,7 +105,7 @@
 <p>A single backtest is one path through history. Two cheap checks tell you how much of the result is luck:</p>
 <ul>
 <li><strong>Plateau check.</strong> Re-run the winner's immediate neighbours (length 16 and 18 around a winning 17, and so on). If they also do well, you're on a plateau — good. If the winner is a lone spike surrounded by losers, it's almost certainly a fluke. This is the most important robustness check and the easiest to do by hand.</li>
-<li><strong>Monte Carlo.</strong> Reshuffle the order of the strategy's trades thousands of times and look at the range of outcomes. If most reshuffles still end up profitable and the drawdowns stay survivable, the result doesn't depend on one lucky sequence. If a meaningful share of reshuffles blow up, the equity curve you saw was the good draw.</li>
+<li><strong>Monte Carlo.</strong> Reshuffle the order of the strategy's trades hundreds of times and look at the range of outcomes. If most reshuffles still end up profitable and the drawdowns stay survivable, the result doesn't depend on one lucky sequence. If a meaningful share of reshuffles blow up, the equity curve you saw was the good draw.</li>
 </ul>
 <p>The Optimizer does both for you: Monte Carlo from the trade list, and the plateau check by backtesting the neighbours. You can also do a plateau check by hand in five minutes, and it's worth it every single time.</p>
 <h2>Step 5 — Read the verdict honestly</h2>
