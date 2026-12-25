@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo optimizar una estrategia de Pine Script sin sobreajustarla", "inLanguage": "es", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/es/optimize-without-overfitting", "description": "Optimiza una estrategia de TradingView sin sobreajuste: un solo objetivo, datos recientes reservados y pruebas de meseta y Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-es.jpg", "dateModified": "2026-12-22"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo optimizar una estrategia de Pine Script sin sobreajustarla", "inLanguage": "es", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/es/optimize-without-overfitting", "description": "Optimiza una estrategia de TradingView sin sobreajuste: un solo objetivo, datos recientes reservados y pruebas de meseta y Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-es.jpg", "dateModified": "2026-12-26"}
 </script>
 </head>
 <body>
@@ -96,7 +96,7 @@
 <li><strong>Prueba de meseta.</strong> Vuelve a ejecutar los vecinos inmediatos del ganador (16 y 18 alrededor de un 17 ganador, etc.). Si también funcionan bien, estás en una meseta — buena señal. Si el ganador es un pico solitario rodeado de perdedores, casi seguro que es una casualidad. Es la comprobación de robustez más importante y la más fácil de hacer a mano.</li>
 <li><strong>Monte Carlo.</strong> Remezcla el orden de las operaciones de la estrategia miles de veces y mira el abanico de resultados. Si la mayoría de las remezclas siguen siendo rentables y los drawdowns se mantienen soportables, el resultado no depende de una secuencia afortunada. Si una parte apreciable de las remezclas revienta, la curva de capital que viste fue la buena tirada.</li>
 </ul>
-<p>El Optimizer hace ambas a partir de la lista de operaciones sin backtests adicionales, pero puedes hacer una prueba de meseta a mano en cinco minutos, y merece la pena siempre.</p>
+<p>El Optimizer hace las dos por ti: Monte Carlo a partir de la lista de operaciones, y la prueba de meseta haciendo backtests de los valores vecinos. También puedes hacer una prueba de meseta a mano en cinco minutos, y merece la pena siempre.</p>
 <h2>Paso 5 — Lee el veredicto con honestidad</h2>
 <p>Junta las comprobaciones:</p>
 <ul>
