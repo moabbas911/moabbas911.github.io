@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/", "description": "Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.", "image": "https://moabbas911.github.io/assets/og.jpg", "dateModified": "2026-12-23"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/", "description": "Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.", "image": "https://moabbas911.github.io/assets/og.jpg", "dateModified": "2026-12-26"}
 </script>
 </head>
 <body>
@@ -106,7 +106,7 @@
 <li><strong>Plateau check.</strong> Re-run the winner's immediate neighbours (length 16 and 18 around a winning 17, and so on). If they also do well, you're on a plateau — good. If the winner is a lone spike surrounded by losers, it's almost certainly a fluke. This is the most important robustness check and the easiest to do by hand.</li>
 <li><strong>Monte Carlo.</strong> Reshuffle the order of the strategy's trades thousands of times and look at the range of outcomes. If most reshuffles still end up profitable and the drawdowns stay survivable, the result doesn't depend on one lucky sequence. If a meaningful share of reshuffles blow up, the equity curve you saw was the good draw.</li>
 </ul>
-<p>The Optimizer runs both from the trade list without extra backtests, but you can do a plateau check manually in five minutes, and it's worth it every single time.</p>
+<p>The Optimizer does both for you: Monte Carlo from the trade list, and the plateau check by backtesting the neighbours. You can also do a plateau check by hand in five minutes, and it's worth it every single time.</p>
 <h2>Step 5 — Read the verdict honestly</h2>
 <p>Put the checks together:</p>
 <ul>
