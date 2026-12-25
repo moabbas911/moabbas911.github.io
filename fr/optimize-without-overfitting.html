@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Optimiser une stratégie Pine Script sans la surajuster", "inLanguage": "fr", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/fr/optimize-without-overfitting", "description": "Cherchez les paramètres d’une stratégie TradingView sans surajuster : un seul objectif, des données mises de côté, puis plateau et Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-fr.jpg", "dateModified": "2026-12-22"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Optimiser une stratégie Pine Script sans la surajuster", "inLanguage": "fr", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/fr/optimize-without-overfitting", "description": "Cherchez les paramètres d’une stratégie TradingView sans surajuster : un seul objectif, des données mises de côté, puis plateau et Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-fr.jpg", "dateModified": "2026-12-26"}
 </script>
 </head>
 <body>
@@ -96,7 +96,7 @@
 <li><strong>Test de plateau.</strong> Relancez les voisins immédiats du gagnant (16 et 18 autour d’un 17 gagnant, et ainsi de suite). S’ils marchent bien aussi, vous êtes sur un plateau — bon signe. Si le gagnant est un pic isolé entouré de perdants, c’est presque certainement un coup de chance. C’est le contrôle de robustesse le plus important, et le plus facile à faire à la main.</li>
 <li><strong>Monte Carlo.</strong> Remélangez l’ordre des trades de la stratégie des milliers de fois et regardez l’éventail des résultats. Si la plupart des remélanges restent rentables et que les drawdowns restent supportables, le résultat ne dépend pas d’une séquence chanceuse. Si une part notable des remélanges explose, la courbe de capital que vous avez vue était le bon tirage.</li>
 </ul>
-<p>L’Optimizer fait les deux à partir de la liste des trades, sans backtests supplémentaires, mais vous pouvez faire un test de plateau à la main en cinq minutes, et cela vaut la peine à chaque fois.</p>
+<p>L’Optimizer fait les deux pour vous : Monte Carlo à partir de la liste des trades, et le test de plateau en backtestant les réglages voisins. Vous pouvez aussi faire un test de plateau à la main en cinq minutes, et cela vaut la peine à chaque fois.</p>
 <h2>Étape 5 — Lire le verdict honnêtement</h2>
 <p>Rassemblez les contrôles :</p>
 <ul>
