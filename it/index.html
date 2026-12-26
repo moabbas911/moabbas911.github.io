@@ -65,8 +65,8 @@
   <h2>Dalla strategia a impostazioni verificate in quattro passaggi</h2>
   <p class="sub">Lavora sulla strategia che hai già. Sul tuo grafico non cambia nulla finché non premi Applica.</p>
   <ol class="steps">
-    <li><b>Apri un grafico con una strategia</b><span>Qualsiasi strategia Pine che mostri risultati nel Tester di strategia — tua o pubblica.</span></li>
-    <li><b>Scegli cosa significa «migliore»</b><span>Qualsiasi metrica del Tester di strategia, o il punteggio di qualità corretto per il rischio. Aggiungi filtri come «almeno 30 operazioni».</span></li>
+    <li><b>Apri un grafico con una strategia</b><span>Qualsiasi strategia Pine che mostri risultati nel report strategia (prima, Tester di strategia) — tua o pubblica.</span></li>
+    <li><b>Scegli cosa significa «migliore»</b><span>Qualsiasi metrica del report strategia, o il punteggio di qualità corretto per il rischio. Aggiungi filtri come «almeno 30 operazioni».</span></li>
     <li><b>Scegli gli input da esplorare</b><span>Spunta gli input, imposta intervalli e passi. La ricerca bayesiana trova una buona zona con molti meno backtest che provare ogni combinazione.</span></li>
     <li><b>Leggi il verdetto</b><span>Le impostazioni consigliate arrivano con un controllo in parole semplici: plateau o picco, Monte Carlo e come sono andate su dati che la ricerca non ha mai visto.</span></li>
   </ol>
@@ -77,7 +77,7 @@
   <h2>Pensato per non farti fare trading su un overfitting</h2>
   <p class="sub">La parte difficile dell’ottimizzazione non è trovare il numero più alto. È sapere se quel numero reggerà su dati nuovi.</p>
   <div class="grid">
-    <div class="card"><div class="ic">∑</div><h3>Ogni metrica del Tester di strategia</h3><p>Classifica per profitto netto, fattore di profitto, Sharpe, drawdown, CAGR/drawdown o un’espressione personalizzata. Letti direttamente dal report di TradingView.</p></div>
+    <div class="card"><div class="ic">∑</div><h3>Ogni metrica del report strategia</h3><p>Classifica per profitto netto, fattore di profitto, Sharpe, drawdown, CAGR/drawdown o un’espressione personalizzata. Letti direttamente dal report di TradingView.</p></div>
     <div class="card"><div class="ic">B</div><h3>Ricerca bayesiana (TPE)</h3><p>Concentra i backtest dove è probabile trovare buone impostazioni invece di scandire alla cieca. Altri sei metodi, forza bruta compresa.</p></div>
     <div class="card"><div class="ic">≈</div><h3>Verifica di plateau</h3><p>Ritesta i vicini del vincitore. Un’impostazione che funziona solo a un valore esatto viene segnalata come picco, non come strategia.</p></div>
     <div class="card"><div class="ic">⟲</div><h3>Test fuori campione</h3><p>Tiene da parte la porzione più recente del periodo, ottimizza sul resto e poi mostra come è andato ogni candidato sulla parte mai vista.</p></div>
@@ -96,7 +96,7 @@
       <ul>
         <li>100 backtest per esecuzione, uno alla volta</li>
         <li>Ricerca TPE bayesiana, casuale e a forza bruta</li>
-        <li>Ogni metrica del Tester di strategia come obiettivo</li>
+        <li>Ogni metrica del report strategia come obiettivo</li>
         <li>Un filtro risultati</li>
         <li>Impostazioni consigliate con un controllo di coerenza inizio/fine</li>
       </ul>
@@ -126,7 +126,7 @@
   <details><summary>Ha bisogno del mio login TradingView o invia la mia strategia da qualche parte?</summary>
     <p>No. Funziona dentro il grafico che hai già aperto. Non ha account, statistiche d’uso né tracciamento; strategie, impostazioni e risultati restano nel tuo browser. L’unico server che contatta è la verifica delle licenze di Gumroad, e solo se inserisci una chiave Pro. <a href="/privacy/it">Informativa sulla privacy</a>.</p></details>
   <details><summary>Quale piano TradingView mi serve?</summary>
-    <p>Qualsiasi piano in cui la tua strategia mostri risultati nel Tester di strategia. I backtest in parallelo usano slot indicatori aggiuntivi, quindi quanti ne girano insieme dipende dal tuo piano.</p></details>
+    <p>Qualsiasi piano in cui la tua strategia mostri risultati nel report strategia. I backtest in parallelo usano slot indicatori aggiuntivi, quindi quanti ne girano insieme dipende dal tuo piano.</p></details>
   <details><summary>Le impostazioni ottimizzate faranno guadagnare?</summary>
     <p>Nessuno può prometterlo. Un backtest è un’ipotesi, non uno storico reale. I controlli ti dicono se un risultato è probabilmente fortuna; dopo un risultato pulito, il passo onesto successivo è un test in tempo reale su un conto demo. Niente qui è una consulenza finanziaria.</p></details>
   <details><summary>Come funziona la prova gratuita?</summary>
