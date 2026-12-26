@@ -65,8 +65,8 @@
   <h2>De la estrategia a ajustes comprobados en cuatro pasos</h2>
   <p class="sub">Trabaja con la estrategia que ya tienes. Nada cambia en tu gráfico hasta que pulsas Aplicar.</p>
   <ol class="steps">
-    <li><b>Abre un gráfico con una estrategia</b><span>Cualquier estrategia Pine que muestre resultados en el Probador de estrategias — tuya o pública.</span></li>
-    <li><b>Elige qué significa «mejor»</b><span>Cualquier métrica del Probador de estrategias, o la puntuación de calidad ajustada al riesgo. Añade filtros como «al menos 30 operaciones».</span></li>
+    <li><b>Abre un gráfico con una estrategia</b><span>Cualquier estrategia Pine que muestre resultados en el informe de estrategia (antes, Probador de estrategias) — tuya o pública.</span></li>
+    <li><b>Elige qué significa «mejor»</b><span>Cualquier métrica del informe de estrategia, o la puntuación de calidad ajustada al riesgo. Añade filtros como «al menos 30 operaciones».</span></li>
     <li><b>Elige los parámetros a explorar</b><span>Marca los parámetros y fija rangos y pasos. La búsqueda bayesiana encuentra una buena zona con muchos menos backtests que probar todas las combinaciones.</span></li>
     <li><b>Lee el veredicto</b><span>Los ajustes recomendados llegan con una comprobación en lenguaje claro: meseta o pico, Monte Carlo y cómo les fue con datos que la búsqueda nunca vio.</span></li>
   </ol>
@@ -77,7 +77,7 @@
   <h2>Hecho para que no operes un sobreajuste</h2>
   <p class="sub">Lo difícil de optimizar no es encontrar el número más alto. Es saber si ese número sobrevivirá a datos nuevos.</p>
   <div class="grid">
-    <div class="card"><div class="ic">∑</div><h3>Todas las métricas del Probador de estrategias</h3><p>Ordena por beneficio neto, factor de beneficio, Sharpe, drawdown, CAGR/drawdown o una expresión personalizada. Leídas directamente del informe de TradingView.</p></div>
+    <div class="card"><div class="ic">∑</div><h3>Todas las métricas del informe de estrategia</h3><p>Ordena por beneficio neto, factor de beneficio, Sharpe, drawdown, CAGR/drawdown o una expresión personalizada. Leídas directamente del informe de TradingView.</p></div>
     <div class="card"><div class="ic">B</div><h3>Búsqueda bayesiana (TPE)</h3><p>Dedica los backtests a las zonas donde es probable encontrar buenos ajustes en lugar de barrer a ciegas. Otros seis métodos, incluida la fuerza bruta.</p></div>
     <div class="card"><div class="ic">≈</div><h3>Prueba de meseta</h3><p>Vuelve a probar los vecinos del ganador. Un ajuste que solo funciona con un valor exacto se marca como pico, no como estrategia.</p></div>
     <div class="card"><div class="ic">⟲</div><h3>Prueba fuera de muestra</h3><p>Reserva la parte más reciente del periodo, optimiza con el resto y luego muestra cómo le fue a cada candidato en la parte que nunca vio.</p></div>
@@ -96,7 +96,7 @@
       <ul>
         <li>100 backtests por ejecución, uno a la vez</li>
         <li>Búsqueda TPE bayesiana, aleatoria y por fuerza bruta</li>
-        <li>Cualquier métrica del Probador de estrategias como objetivo</li>
+        <li>Cualquier métrica del informe de estrategia como objetivo</li>
         <li>Un filtro de resultados</li>
         <li>Ajustes recomendados con una comprobación de consistencia inicio/final</li>
       </ul>
@@ -126,7 +126,7 @@
   <details><summary>¿Necesita mi inicio de sesión de TradingView o envía mi estrategia a algún sitio?</summary>
     <p>No. Funciona dentro del gráfico que ya tienes abierto. No tiene cuenta, ni analítica ni rastreo; tus estrategias, ajustes y resultados se quedan en tu navegador. El único servidor con el que contacta es la verificación de licencias de Gumroad, y solo si introduces una clave Pro. <a href="/privacy/es">Política de privacidad</a>.</p></details>
   <details><summary>¿Qué plan de TradingView necesito?</summary>
-    <p>Cualquier plan en el que tu estrategia muestre resultados en el Probador de estrategias. Los backtests en paralelo usan huecos de indicadores adicionales, así que cuántos se ejecutan a la vez depende de tu plan.</p></details>
+    <p>Cualquier plan en el que tu estrategia muestre resultados en el informe de estrategia. Los backtests en paralelo usan huecos de indicadores adicionales, así que cuántos se ejecutan a la vez depende de tu plan.</p></details>
   <details><summary>¿Los ajustes optimizados ganarán dinero?</summary>
     <p>Nadie puede prometerlo. Un backtest es una hipótesis, no un historial. Los controles te dicen si un resultado es probablemente suerte; el siguiente paso honesto tras un resultado limpio es una prueba en tiempo real en una cuenta demo. Nada de esto es asesoramiento financiero.</p></details>
   <details><summary>¿Cómo funciona la prueba gratuita?</summary>
