@@ -65,8 +65,8 @@
   <h2>Von der Strategie zu geprüften Einstellungen in vier Schritten</h2>
   <p class="sub">Er arbeitet mit der Strategie, die Sie bereits haben. Auf Ihrem Chart ändert sich nichts, bis Sie auf Anwenden drücken.</p>
   <ol class="steps">
-    <li><b>Öffnen Sie einen Chart mit einer Strategie</b><span>Jede Pine-Strategie, die im Strategietester Ergebnisse zeigt — Ihre eigene oder eine öffentliche.</span></li>
-    <li><b>Legen Sie fest, was „am besten“ heißt</b><span>Jede Kennzahl des Strategietesters oder der risikobereinigte Qualitätswert. Fügen Sie Filter hinzu, etwa „mindestens 30 Trades“.</span></li>
+    <li><b>Öffnen Sie einen Chart mit einer Strategie</b><span>Jede Pine-Strategie, die im Strategiebericht (früher Strategietester) Ergebnisse zeigt — Ihre eigene oder eine öffentliche.</span></li>
+    <li><b>Legen Sie fest, was „am besten“ heißt</b><span>Jede Kennzahl des Strategieberichts oder der risikobereinigte Qualitätswert. Fügen Sie Filter hinzu, etwa „mindestens 30 Trades“.</span></li>
     <li><b>Wählen Sie die zu durchsuchenden Eingaben</b><span>Haken Sie die Eingaben an, setzen Sie Bereiche und Schrittweiten. Die bayessche Suche findet einen guten Bereich mit weit weniger Backtests, als jede Kombination auszuprobieren.</span></li>
     <li><b>Lesen Sie das Urteil</b><span>Die empfohlenen Einstellungen kommen mit einer verständlichen Prüfung: Plateau oder Ausreißer, Monte Carlo und ihr Ergebnis auf Daten, die die Suche nie gesehen hat.</span></li>
   </ol>
@@ -77,7 +77,7 @@
   <h2>Gebaut, damit Sie keine Überanpassung traden</h2>
   <p class="sub">Das Schwierige am Optimieren ist nicht, die höchste Zahl zu finden. Sondern zu wissen, ob diese Zahl neue Daten übersteht.</p>
   <div class="grid">
-    <div class="card"><div class="ic">∑</div><h3>Jede Kennzahl des Strategietesters</h3><p>Ranken Sie nach Nettogewinn, Profitfaktor, Sharpe, Drawdown, CAGR/Drawdown oder einer eigenen Formel. Direkt aus dem Bericht von TradingView gelesen.</p></div>
+    <div class="card"><div class="ic">∑</div><h3>Jede Kennzahl des Strategieberichts</h3><p>Ranken Sie nach Nettogewinn, Profitfaktor, Sharpe, Drawdown, CAGR/Drawdown oder einer eigenen Formel. Direkt aus dem Bericht von TradingView gelesen.</p></div>
     <div class="card"><div class="ic">B</div><h3>Bayessche Suche (TPE)</h3><p>Setzt Backtests dort ein, wo gute Einstellungen wahrscheinlich sind, statt blind abzusuchen. Sechs weitere Methoden, darunter Brute Force.</p></div>
     <div class="card"><div class="ic">≈</div><h3>Plateau-Prüfung</h3><p>Testet die Nachbarn des Siegers erneut. Eine Einstellung, die nur bei einem exakten Wert funktioniert, wird als Ausreißer markiert, nicht als Strategie.</p></div>
     <div class="card"><div class="ic">⟲</div><h3>Out-of-Sample-Test</h3><p>Hält den jüngsten Teil des Zeitraums zurück, optimiert auf dem Rest und zeigt dann, wie jeder Kandidat auf dem nie gesehenen Teil abgeschnitten hat.</p></div>
@@ -96,7 +96,7 @@
       <ul>
         <li>100 Backtests pro Lauf, einer nach dem anderen</li>
         <li>Bayessches TPE, Zufallssuche und Brute Force</li>
-        <li>Jede Kennzahl des Strategietesters als Ziel</li>
+        <li>Jede Kennzahl des Strategieberichts als Ziel</li>
         <li>Ein Ergebnisfilter</li>
         <li>Empfohlene Einstellungen mit einer Früh-gegen-spät-Konsistenzprüfung</li>
       </ul>
@@ -126,7 +126,7 @@
   <details><summary>Braucht sie meinen TradingView-Login oder sendet sie meine Strategie irgendwohin?</summary>
     <p>Nein. Sie arbeitet in dem Chart, den Sie ohnehin geöffnet haben. Sie hat kein Konto, keine Analyse und kein Tracking; Ihre Strategien, Einstellungen und Ergebnisse bleiben in Ihrem Browser. Der einzige Server, den sie kontaktiert, ist die Lizenzprüfung von Gumroad, und nur wenn Sie einen Pro-Schlüssel eingeben. <a href="/privacy/de">Datenschutzerklärung</a>.</p></details>
   <details><summary>Welchen TradingView-Tarif brauche ich?</summary>
-    <p>Jeden Tarif, in dem Ihre Strategie im Strategietester Ergebnisse zeigt. Parallele Backtests belegen zusätzliche Indikatorplätze, wie viele gleichzeitig laufen, hängt also von Ihrem Tarif ab.</p></details>
+    <p>Jeden Tarif, in dem Ihre Strategie im Strategiebericht Ergebnisse zeigt. Parallele Backtests belegen zusätzliche Indikatorplätze, wie viele gleichzeitig laufen, hängt also von Ihrem Tarif ab.</p></details>
   <details><summary>Werden die optimierten Einstellungen Geld verdienen?</summary>
     <p>Das kann niemand versprechen. Ein Backtest ist eine Hypothese, keine Erfolgsbilanz. Die Prüfungen sagen Ihnen, ob ein Ergebnis wahrscheinlich Glück ist; der ehrliche nächste Schritt nach einem sauberen Ergebnis ist ein Vorwärtstest auf einem Demokonto. Nichts hier ist eine Anlageberatung.</p></details>
   <details><summary>Wie funktioniert die kostenlose Testphase?</summary>
