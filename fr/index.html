@@ -65,8 +65,8 @@
   <h2>De la stratégie à des réglages testés, en quatre étapes</h2>
   <p class="sub">Il travaille sur la stratégie que vous avez déjà. Rien ne change sur votre graphique tant que vous n’appuyez pas sur Appliquer.</p>
   <ol class="steps">
-    <li><b>Ouvrez un graphique avec une stratégie</b><span>N’importe quelle stratégie Pine qui affiche des résultats dans le Testeur de stratégie — la vôtre ou une stratégie publique.</span></li>
-    <li><b>Choisissez ce que « meilleur » veut dire</b><span>N’importe quelle mesure du Testeur de stratégie, ou le Score de qualité ajusté au risque. Ajoutez des filtres comme « au moins 30 trades ».</span></li>
+    <li><b>Ouvrez un graphique avec une stratégie</b><span>N’importe quelle stratégie Pine qui affiche des résultats dans le rapport de stratégie (l’ancien Testeur de stratégie) — la vôtre ou une stratégie publique.</span></li>
+    <li><b>Choisissez ce que « meilleur » veut dire</b><span>N’importe quelle mesure du rapport de stratégie, ou le Score de qualité ajusté au risque. Ajoutez des filtres comme « au moins 30 trades ».</span></li>
     <li><b>Choisissez les paramètres à explorer</b><span>Cochez les paramètres, fixez plages et pas. La recherche bayésienne trouve une bonne zone en bien moins de backtests que de tester toutes les combinaisons.</span></li>
     <li><b>Lisez le verdict</b><span>Les réglages recommandés arrivent avec un contrôle en langage clair : plateau ou pic isolé, Monte Carlo, et leur résultat sur des données que la recherche n’a jamais vues.</span></li>
   </ol>
@@ -77,7 +77,7 @@
   <h2>Conçu pour vous éviter de trader un surajustement</h2>
   <p class="sub">Le plus dur en optimisation n’est pas de trouver le chiffre le plus élevé. C’est de savoir si ce chiffre survivra à de nouvelles données.</p>
   <div class="grid">
-    <div class="card"><div class="ic">∑</div><h3>Toutes les mesures du Testeur de stratégie</h3><p>Classez par profit net, facteur de profit, Sharpe, drawdown, CAGR/drawdown, ou une expression personnalisée. Lues directement dans le rapport de TradingView.</p></div>
+    <div class="card"><div class="ic">∑</div><h3>Toutes les mesures du rapport de stratégie</h3><p>Classez par profit net, facteur de profit, Sharpe, drawdown, CAGR/drawdown, ou une expression personnalisée. Lues directement dans le rapport de TradingView.</p></div>
     <div class="card"><div class="ic">B</div><h3>Recherche bayésienne (TPE)</h3><p>Consacre les backtests aux zones où de bons réglages sont probables au lieu de balayer à l’aveugle. Six autres méthodes, dont la force brute.</p></div>
     <div class="card"><div class="ic">≈</div><h3>Test de plateau</h3><p>Reteste les voisins du gagnant. Un réglage qui ne marche qu’à une valeur exacte est signalé comme un pic, pas comme une stratégie.</p></div>
     <div class="card"><div class="ic">⟲</div><h3>Test hors échantillon</h3><p>Met de côté la partie la plus récente de la période, optimise sur le reste, puis montre le résultat de chaque candidat sur la partie jamais vue.</p></div>
@@ -96,7 +96,7 @@
       <ul>
         <li>100 backtests par exécution, un à la fois</li>
         <li>Recherche TPE bayésienne, aléatoire et force brute</li>
-        <li>Toutes les mesures du Testeur de stratégie comme objectif</li>
+        <li>Toutes les mesures du rapport de stratégie comme objectif</li>
         <li>Un filtre de résultats</li>
         <li>Réglages recommandés avec un contrôle de régularité début/fin</li>
       </ul>
@@ -126,7 +126,7 @@
   <details><summary>A-t-elle besoin de mes identifiants TradingView, ou envoie-t-elle ma stratégie quelque part ?</summary>
     <p>Non. Elle fonctionne dans le graphique que vous avez déjà ouvert. Elle n’a ni compte, ni statistiques d’usage, ni pistage ; vos stratégies, réglages et résultats restent dans votre navigateur. Le seul serveur qu’elle contacte est la vérification de licence de Gumroad, et seulement si vous saisissez une clé Pro. <a href="/privacy/fr">Politique de confidentialité</a>.</p></details>
   <details><summary>Quelle offre TradingView me faut-il ?</summary>
-    <p>N’importe quelle offre où votre stratégie affiche des résultats dans le Testeur de stratégie. Les backtests parallèles utilisent des emplacements d’indicateurs supplémentaires, donc le nombre qui tournent en même temps dépend de votre offre.</p></details>
+    <p>N’importe quelle offre où votre stratégie affiche des résultats dans le rapport de stratégie. Les backtests parallèles utilisent des emplacements d’indicateurs supplémentaires, donc le nombre qui tournent en même temps dépend de votre offre.</p></details>
   <details><summary>Les réglages optimisés vont-ils rapporter de l’argent ?</summary>
     <p>Personne ne peut le promettre. Un backtest est une hypothèse, pas un historique de performance. Les contrôles vous disent si un résultat relève probablement de la chance ; après un résultat propre, l’étape honnête suivante est un test en conditions réelles sur un compte démo. Rien ici n’est un conseil financier.</p></details>
   <details><summary>Comment fonctionne l’essai gratuit ?</summary>

@@ -45,8 +45,8 @@
   <p class="eyebrow">Guide</p>
   <h1>Optimiser une stratégie Pine Script sans la surajuster</h1>
   <p class="meta">Ai.Contento · 21 décembre 2026 · 7 minutes de lecture</p>
-<p>La plupart de ceux qui « optimisent » une stratégie TradingView finissent avec une stratégie moins bonne. Ils ouvrent les paramètres de la stratégie, essaient une longueur de 14, puis 15, puis 20, regardent le profit net grimper et s’arrêtent sur le chiffre qui a l’air le meilleur. En réalité, ils ont trouvé le seul réglage qui colle au bruit de cette tranche d’historique précise. Appliqué à la suite, il s’effondre.</p>
-<p>C’est la façon la plus courante dont les traders systématiques particuliers perdent de l’argent avec une stratégie qui « avait un super backtest ». Ce guide explique comment bien faire : explorer l’espace des paramètres efficacement, et — l’étape que presque tout le monde saute — vérifier que le gagnant est réel avant de s’y fier.</p>
+<p>La plupart de ceux qui « optimisent » une stratégie TradingView finissent avec une stratégie moins bonne. Ils ouvrent les paramètres de la stratégie, essaient une longueur de 14, puis 15, puis 20, regardent le profit net grimper et s’arrêtent sur le chiffre qui a l’air le meilleur. En réalité, ils ont trouvé le seul réglage qui colle au bruit de cette tranche d’historique précise. Appliqué à la suite, il s’effondre.</p>
+<p>C’est la façon la plus courante dont les traders systématiques particuliers perdent de l’argent avec une stratégie qui « avait un super backtest ». Ce guide explique comment bien faire : explorer l’espace des paramètres efficacement, et — l’étape que presque tout le monde saute — vérifier que le gagnant est réel avant de s’y fier.</p>
 <p>Les exemples utilisent le <a href="https://chromewebstore.google.com/detail/pjgikffklocmefghdipdiidfebgbklon?hl=fr&amp;utm_source=site&amp;utm_medium=guide">Trading Strategy Optimizer pour TradingView</a>, une extension Chrome gratuite, parce qu’elle automatise les deux moitiés. Mais les idées s’appliquent quel que soit l’outil, y compris à la main.</p>
 <p>Vous débutez ? Commencez par <a href="/fr/backtest-tradingview">Comment backtester une stratégie sur TradingView</a>.</p>
 <h2>Ce qu’est vraiment le surajustement</h2>
@@ -61,16 +61,16 @@
 </ul>
 <p>Tout ce qui suit sert à repérer ces quatre choses.</p>
 <h2>Étape 1 — Choisir un seul objectif, et un bon</h2>
-<p>Avant de chercher, décidez ce que « meilleur » veut dire. Le profit net seul est le pire choix possible : il récompense une prise de risque énorme, des drawdowns énormes, et il récompense le surajustement.</p>
+<p>Avant de chercher, décidez ce que « meilleur » veut dire. Le profit net seul est le pire choix possible : il récompense une prise de risque énorme, des drawdowns énormes, et il récompense le surajustement.</p>
 <p>Les meilleurs objectifs mettent en balance le rendement, le risque et la crédibilité du résultat :</p>
 <ul>
 <li>Le <strong>rendement par unité de drawdown</strong> (CAGR / drawdown maximum, parfois appelé MAR) est un bon choix par défaut.</li>
 <li>Mieux encore, pondérez-le par la régularité de la courbe de capital, sa constance dans le temps et le nombre de trades sur lequel il repose. Une stratégie qui a gagné son argent régulièrement sur 200 trades mérite de passer devant une stratégie qui a gagné la même somme en trois pics chanceux.</li>
 </ul>
-<p>Le « Score de qualité » par défaut de l’Optimizer fait exactement cela, mais le principe compte plus que l’outil : <strong>n’optimisez jamais le profit brut.</strong></p>
+<p>Le « Score de qualité » par défaut de l’Optimizer fait exactement cela, mais le principe compte plus que l’outil : <strong>n’optimisez jamais le profit brut.</strong></p>
 <p>Fixez aussi un <strong>filtre de nombre minimum de trades</strong> strict (disons 30 ou plus). Il ne coûte rien et élimine les coups de chance sur petit échantillon avant qu’ils ne puissent gagner.</p>
 <h2>Étape 2 — Chercher intelligemment, pas exhaustivement</h2>
-<p>Disons que vous avez quatre paramètres, chacun avec 30 valeurs possibles. Cela fait 30 × 30 × 30 × 30 = 810 000 combinaisons. Toutes les tester (« recherche par grille » ou force brute) est sans espoir — à une ou deux secondes par backtest, cela représente des semaines de calcul.</p>
+<p>Disons que vous avez quatre paramètres, chacun avec 30 valeurs possibles. Cela fait 30 × 30 × 30 × 30 = 810 000 combinaisons. Toutes les tester (« recherche par grille » ou force brute) est sans espoir — à une ou deux secondes par backtest, cela représente des semaines de calcul.</p>
 <p>Vous n’avez pas besoin de toutes. Il vous faut la bonne zone. Deux meilleures approches :</p>
 <ul>
 <li>La <strong>recherche bayésienne (TPE)</strong> construit un modèle des réglages qui ont tendance à bien marcher et consacre ses backtests là où le gain est probable, au lieu de balayer à l’aveugle. Elle atteint généralement une bonne zone avec une petite fraction des backtests qu’exigerait la force brute.</li>
@@ -79,13 +79,13 @@
 <p>Quelle que soit la méthode, gardez un espace de recherche raisonnable. Utilisez des plages et des pas réalistes — une longueur de moyenne de 10, 11, 12… et non 10,0, 10,1, 10,2. Des pas plus fins ne font que multiplier les façons de coller au bruit.</p>
 <h2>Étape 3 — L’étape que tout le monde saute : un test hors échantillon</h2>
 <p>C’est ce qui distingue une vraie démarche du surajustement. <strong>Mettez de côté la partie la plus récente de vos données et ne laissez jamais la recherche la voir.</strong></p>
-<p>Concrètement : prenez votre période de test, coupez (par exemple) les derniers 25 %, et optimisez uniquement sur les premiers 75 %. Puis prenez les réglages gagnants et lancez-les une seule fois sur les 25 % mis de côté. La recherche n’y a jamais touché : c’est ce qui se rapproche le plus de « l’avenir » sans attendre.</p>
+<p>Concrètement : prenez votre période de test, coupez (par exemple) les derniers 25 %, et optimisez uniquement sur les premiers 75 %. Puis prenez les réglages gagnants et lancez-les une seule fois sur les 25 % mis de côté. La recherche n’y a jamais touché : c’est ce qui se rapproche le plus de « l’avenir » sans attendre.</p>
 <ul>
 <li>Si la stratégie tient sur la tranche mise de côté — facteur de profit comparable, toujours rentable — vous avez une vraie preuve.</li>
 <li>Si elle s’effondre sur des données sur lesquelles elle n’a pas été ajustée, vous avez surajusté. Retour à la planche à dessin.</li>
 </ul>
 <p>Une version plus robuste de la même idée est l’<strong>analyse walk-forward</strong> : optimiser sur une fenêtre, tester sur la suivante, avancer, recommencer. C’est plus de travail, mais c’est la référence.</p>
-<p>Dans l’Optimizer, c’est l’option « Test hors échantillon » : elle note chaque candidat uniquement sur la partie dans l’échantillon et affiche le résultat de chacun sur la partie mise de côté, pour voir d’un coup d’œil si le classement résiste à des données inédites. À la main, la discipline est la même — ne réglez jamais rien en regardant la tranche mise de côté, pas même une fois, sinon elle ne l’est plus.</p>
+<p>Dans l’Optimizer, c’est l’option « Test hors échantillon » : elle note chaque candidat uniquement sur la partie dans l’échantillon et affiche le résultat de chacun sur la partie mise de côté, pour voir d’un coup d’œil si le classement résiste à des données inédites. À la main, la discipline est la même — ne réglez jamais rien en regardant la tranche mise de côté, pas même une fois, sinon elle ne l’est plus.</p>
 <div class="cta-box">
   <h3>Faites les étapes 1 à 7 sur la stratégie déjà présente sur votre graphique</h3>
   <p>Trading Strategy Optimizer est une extension Chrome pour TradingView. La version gratuite fait la recherche bayésienne avec un filtre sur le nombre de trades. Pro ajoute le test de plateau, Monte Carlo et le test hors échantillon, avec un essai gratuit de 7 jours.</p>
@@ -106,7 +106,7 @@
 <li>Résiste au remélange Monte Carlo ? ✓</li>
 <li>Tient sur les données mises de côté ? ✓</li>
 </ul>
-<p>Seul un résultat qui passe les quatre mérite d’aller plus loin. Et même alors, le plafond honnête de n’importe quel backtest est : <em>cela mérite un test en conditions réelles.</em> Pas « c’est rentable ». Un backtest est une hypothèse, pas un historique de performance.</p>
+<p>Seul un résultat qui passe les quatre mérite d’aller plus loin. Et même alors, le plafond honnête de n’importe quel backtest est : <em>cela mérite un test en conditions réelles.</em> Pas « c’est rentable ». Un backtest est une hypothèse, pas un historique de performance.</p>
 <p><strong>L’étape suivante après une optimisation propre est toujours un test en conditions réelles sur un compte démo, pas de l’argent réel.</strong> Quiconque — ou n’importe quel outil — vous dit qu’un backtest signifie que vous êtes prêt à trader du capital réel cherche à vous vendre quelque chose.</p>
 <h2>Une liste de contrôle rapide</h2>
 <ol>
