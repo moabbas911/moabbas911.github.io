@@ -68,8 +68,8 @@
   <h2>How to optimize a TradingView strategy in four steps</h2>
   <p class="sub">It works on the strategy you already have. Nothing changes on your chart until you press Apply.</p>
   <ol class="steps">
-    <li><b>Open a chart with a strategy</b><span>Any Pine strategy that shows results in the Strategy Tester — your own or a public one.</span></li>
-    <li><b>Pick what "best" means</b><span>Any Strategy Tester metric, or the risk-adjusted Quality score. Add filters such as "at least 30 trades".</span></li>
+    <li><b>Open a chart with a strategy</b><span>Any Pine strategy that shows results in the strategy report (once called the Strategy Tester) — your own or a public one.</span></li>
+    <li><b>Pick what "best" means</b><span>Any metric in the strategy report, or the risk-adjusted Quality score. Add filters such as "at least 30 trades".</span></li>
     <li><b>Choose the inputs to search</b><span>Tick the inputs, set ranges and steps. Bayesian search finds a good region in far fewer backtests than trying every combination.</span></li>
     <li><b>Read the verdict</b><span>The recommended settings come with a plain-language check: plateau or spike, Monte Carlo, and how they did on data the search never saw.</span></li>
   </ol>
@@ -80,7 +80,7 @@
   <h2>Built to stop you trading a curve-fit</h2>
   <p class="sub">The hard part of optimizing isn't finding the highest number. It's knowing whether that number will survive new data.</p>
   <div class="grid">
-    <div class="card"><div class="ic">∑</div><h3>Every Strategy Tester metric</h3><p>Rank by net profit, profit factor, Sharpe, drawdown, CAGR/drawdown, or a custom expression. Read straight from TradingView's own report.</p></div>
+    <div class="card"><div class="ic">∑</div><h3>Every metric in the strategy report</h3><p>Rank by net profit, profit factor, Sharpe, drawdown, CAGR/drawdown, or a custom expression. Read straight from TradingView's own report.</p></div>
     <div class="card"><div class="ic">B</div><h3>Bayesian search (TPE)</h3><p>Spends backtests where good settings are likely instead of scanning blindly. Six other methods, including brute force.</p></div>
     <div class="card"><div class="ic">≈</div><h3>Plateau check</h3><p>Re-tests the winner's neighbours. A setting that only works at one exact value is flagged as a spike, not a strategy.</p></div>
     <div class="card"><div class="ic">⟲</div><h3>Out-of-sample test</h3><p>Holds back the most recent part of the period, optimizes on the rest, then shows how every candidate did on the part it never saw.</p></div>
@@ -99,7 +99,7 @@
       <ul>
         <li>100 backtests per run, one at a time</li>
         <li>Bayesian TPE, random and brute-force search</li>
-        <li>Every Strategy Tester metric as the objective</li>
+        <li>Every strategy report metric as the objective</li>
         <li>One results filter</li>
         <li>Recommended settings with an early-vs-late consistency check</li>
       </ul>
@@ -129,7 +129,7 @@
   <details><summary>Does it need my TradingView login or send my strategy anywhere?</summary>
     <p>No. It works inside the chart you already have open. It has no account, no analytics and no tracking; your strategies, settings and results stay in your browser. The only server it contacts is Gumroad's licence check, and only if you enter a Pro key. <a href="/privacy/">Privacy policy</a>.</p></details>
   <details><summary>Which TradingView plan do I need?</summary>
-    <p>Any plan where your strategy shows results in the Strategy Tester. Parallel backtests use extra indicator slots, so how many run at once depends on your plan.</p></details>
+    <p>Any plan where your strategy shows results in the strategy report. Parallel backtests use extra indicator slots, so how many run at once depends on your plan.</p></details>
   <details><summary>Will the optimized settings make money?</summary>
     <p>Nobody can promise that. A backtest is a hypothesis, not a track record. The checks tell you whether a result is likely to be luck; the honest next step after a clean result is a forward test on a demo account. Nothing here is financial advice.</p></details>
   <details><summary>How does the free trial work?</summary>
