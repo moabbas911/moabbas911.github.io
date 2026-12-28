@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Eine Pine-Script-Strategie optimieren, ohne sie zu überanpassen", "inLanguage": "de", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/de/optimize-without-overfitting", "description": "TradingView-Strategien optimieren ohne Überanpassung: ein Ziel wählen, aktuelle Daten zurückhalten, dann Plateau-Test und Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-de.jpg", "dateModified": "2026-12-27"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Eine Pine-Script-Strategie optimieren, ohne sie zu überanpassen", "inLanguage": "de", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/de/optimize-without-overfitting", "description": "TradingView-Strategien optimieren ohne Überanpassung: ein Ziel wählen, aktuelle Daten zurückhalten, dann Plateau-Test und Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-de.jpg", "dateModified": "2026-12-28"}
 </script>
 </head>
 <body>
@@ -85,7 +85,7 @@
 <li>Bricht sie auf Daten zusammen, an die sie nicht angepasst wurde, haben Sie überangepasst. Zurück ans Reißbrett.</li>
 </ul>
 <p>Eine stärkere Variante derselben Idee ist die <strong>Walk-Forward-Analyse</strong>: auf einem Fenster optimieren, auf dem nächsten testen, weiterrücken, wiederholen. Mehr Arbeit, aber der Goldstandard.</p>
-<p>Im Optimizer ist das die Option „Out-of-Sample-Test“: Sie bewertet jeden Kandidaten nur auf dem In-Sample-Teil und zeigt für jeden das Ergebnis auf dem zurückgehaltenen Teil, sodass Sie auf einen Blick sehen, ob das Ranking unbekannte Daten übersteht. Von Hand gilt dieselbe Disziplin — stimmen Sie nie etwas auf den zurückgehaltenen Abschnitt ab, nicht ein einziges Mal, sonst ist er nicht mehr zurückgehalten.</p>
+<p>Im Optimizer ist das die Option „Out-of-Sample-Test“: Sie bewertet jeden Kandidaten nur auf dem In-Sample-Teil und hält die Ergebnisse des zurückgehaltenen Teils verborgen. Sie legen eine Einstellung fest und sehen erst dann, wie sie dort abgeschnitten hat. Suchen Sie noch einmal auf denselben Daten, sagt Ihnen das Panel, dass der Test nicht mehr sauber ist. Von Hand gilt dieselbe Disziplin — stimmen Sie nie etwas auf den zurückgehaltenen Abschnitt ab, nicht ein einziges Mal, sonst ist er nicht mehr zurückgehalten.</p>
 <p>Ein Beispiel mit echten Kursen: In <a href="/de/supertrend-settings">1.100 Backtests der Supertrend-Strategie</a> hat die Einstellung, die auf den älteren Daten vorn lag, auf den neuesten Daten nur auf 10 von 20 Charts Geld verdient.</p>
 <div class="cta-box">
   <h3>Schritte 1–7 an der Strategie, die schon auf Ihrem Chart liegt</h3>
