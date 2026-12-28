@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Come ottimizzare una strategia Pine Script senza overfitting", "inLanguage": "it", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/it/optimize-without-overfitting", "description": "Ottimizza una strategia TradingView senza overfitting: un solo obiettivo, dati recenti messi da parte, poi test di plateau e Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-it.jpg", "dateModified": "2026-12-27"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Come ottimizzare una strategia Pine Script senza overfitting", "inLanguage": "it", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/it/optimize-without-overfitting", "description": "Ottimizza una strategia TradingView senza overfitting: un solo obiettivo, dati recenti messi da parte, poi test di plateau e Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-it.jpg", "dateModified": "2026-12-28"}
 </script>
 </head>
 <body>
@@ -85,7 +85,7 @@
 <li>Se crolla su dati su cui non è stata adattata, hai fatto overfitting. Si torna al tavolo da disegno.</li>
 </ul>
 <p>Una versione più robusta della stessa idea è l’<strong>analisi walk-forward</strong>: ottimizzare su una finestra, testare sulla successiva, avanzare e ripetere. È più lavoro, ma è lo standard di riferimento.</p>
-<p>Nell’Optimizer è l’opzione «Test fuori campione»: valuta ogni candidato solo sulla parte nel campione e mostra il risultato di ciascuno sulla parte tenuta da parte, così vedi a colpo d’occhio se la classifica regge il confronto con dati mai visti. A mano la disciplina è la stessa — non regolare mai nulla guardando il tratto tenuto da parte, nemmeno una volta, altrimenti smette di esserlo.</p>
+<p>Nell’Optimizer è l’opzione «Test fuori campione»: valuta ogni candidato solo sulla parte nel campione e nasconde i risultati del periodo tenuto da parte. Blocchi un’impostazione e solo allora vedi com’è andata lì. Se cerchi di nuovo sugli stessi dati, ti avvisa che il test non è più pulito. A mano la disciplina è la stessa — non regolare mai nulla guardando il tratto tenuto da parte, nemmeno una volta, altrimenti smette di esserlo.</p>
 <p>Un esempio con prezzi reali: in <a href="/it/supertrend-settings">1.100 backtest della strategia Supertrend</a>, l’impostazione che vinceva sui dati vecchi ha guadagnato sui dati recenti solo su 10 grafici su 20.</p>
 <div class="cta-box">
   <h3>Fai i passaggi 1–7 sulla strategia già presente sul tuo grafico</h3>
