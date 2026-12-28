@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Bir Pine Script stratejisini aşırı uydurmadan optimize etmek", "inLanguage": "tr", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/tr/optimize-without-overfitting", "description": "TradingView stratejisini aşırı uyuma düşmeden optimize edin: tek hedef, ayrılmış güncel veri, plato testi ve Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-tr.jpg", "dateModified": "2026-12-27"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Bir Pine Script stratejisini aşırı uydurmadan optimize etmek", "inLanguage": "tr", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/tr/optimize-without-overfitting", "description": "TradingView stratejisini aşırı uyuma düşmeden optimize edin: tek hedef, ayrılmış güncel veri, plato testi ve Monte Carlo.", "image": "https://moabbas911.github.io/assets/og-tr.jpg", "dateModified": "2026-12-28"}
 </script>
 </head>
 <body>
@@ -85,7 +85,7 @@
 <li>Uydurulmadığı verilerde çöküyorsa aşırı uyum yapmışsınızdır. Başa dönün.</li>
 </ul>
 <p>Aynı fikrin daha güçlü bir sürümü <strong>walk-forward analizi</strong>dir: bir pencerede optimize edin, sonrakinde test edin, ilerleyin, tekrarlayın. Daha fazla emek ister ama altın standarttır.</p>
-<p>Optimizer’da bu, “Örneklem dışı test” seçeneğidir: her adayı yalnızca örneklem içi kısımda puanlar ve her birinin ayrılan kısımdaki sonucunu gösterir; böylece sıralamanın görülmemiş verilerle karşılaşınca ayakta kalıp kalmadığını bir bakışta görürsünüz. Elle yaparken disiplin aynıdır — ayrılan dilime bakarak hiçbir şeyi ayarlamayın, bir kez bile; yoksa artık ayrılmış olmaz.</p>
+<p>Optimizer’da bu, “Örneklem dışı test” seçeneğidir: her adayı yalnızca örneklem içi kısımda puanlar ve ayrılan kısımdaki sonuçları gizli tutar. Bir ayarı kilitlersiniz ve oradaki sonucunu ancak o zaman görürsünüz. Aynı veride yeniden arama yaparsanız testin artık temiz olmadığını söyler. Elle yaparken disiplin aynıdır — ayrılan dilime bakarak hiçbir şeyi ayarlamayın, bir kez bile; yoksa artık ayrılmış olmaz.</p>
 <p>Gerçek fiyatlarla bir örnek: <a href="/tr/supertrend-settings">Supertrend stratejisinin 1.100 backtestinde</a>, eski verilerde birinci çıkan ayar yeni verilerde yalnızca 20 grafiğin 10’unda para kazandı.</p>
 <div class="cta-box">
   <h3>1–7. adımları grafiğinizdeki stratejide yapın</h3>
