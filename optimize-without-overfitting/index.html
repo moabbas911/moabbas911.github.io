@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/links.js" defer></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/", "description": "Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.", "image": "https://moabbas911.github.io/assets/og.jpg", "dateModified": "2026-12-27"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to optimize a Pine Script strategy without overfitting it", "inLanguage": "en", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Ai.Contento", "url": "https://moabbas911.github.io/"}, "publisher": {"@type": "Organization", "name": "Ai.Contento"}, "mainEntityOfPage": "https://moabbas911.github.io/optimize-without-overfitting/", "description": "Search TradingView strategy inputs without curve-fitting. Pick one objective, hold back recent data, then run plateau and Monte Carlo checks.", "image": "https://moabbas911.github.io/assets/og.jpg", "dateModified": "2026-12-28"}
 </script>
 </head>
 <body>
@@ -85,7 +85,7 @@
 <li>If it collapses on data it wasn't fitted to, you overfit. Back to the drawing board.</li>
 </ul>
 <p>A stronger version of the same idea is <strong>walk-forward analysis</strong>: optimize on a window, test on the next, roll forward, repeat. It's more work but it's the gold standard.</p>
-<p>In the Optimizer this is the "Out-of-sample test" option: it scores every candidate only on the in-sample part and reports each one's result on the held-out part, so you can see at a glance whether the ranking survives contact with unseen data. If you do it by hand, the discipline is the same — just never tune against the held-out slice, not even once, or it stops being held-out.</p>
+<p>In the Optimizer this is the "Out-of-sample test" option: it scores every candidate only on the in-sample part and keeps the held-out results hidden. You lock in one setting, and only then see how it did there. Search the same data again, and it tells you the test is no longer clean. If you do it by hand, the discipline is the same — just never tune against the held-out slice, not even once, or it stops being held-out.</p>
 <div class="cta-box">
   <h3>Do steps 1–7 on the strategy already on your chart</h3>
   <p>Trading Strategy Optimizer is a Chrome extension for TradingView. The free version runs the Bayesian search with a minimum-trades filter. Pro adds the plateau check, Monte Carlo and the out-of-sample test, and starts with a 7-day free trial.</p>
