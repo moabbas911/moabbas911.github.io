@@ -2,16 +2,34 @@
       store links, so the store's Google Analytics can tell where visitors came from.
    2. Phones and tablets can't install the extension, so there the store buttons
       offer to send the link to a computer.
+   3. In Firefox on a computer the store buttons lead to the Firefox version.
    Nothing is stored, and this page sends nothing anywhere. */
 (function () {
   var from = /[?&]from=([a-z0-9-]{1,30})(?:&|$)/.exec(location.search);
   if (from) {
-    Array.prototype.forEach.call(document.querySelectorAll('a[href*="chromewebstore.google.com/detail/"]'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="chromewebstore.google.com/detail/"], a[href*="addons.mozilla.org/firefox/addon/"]'), function (a) {
       a.href = a.href.replace(/utm_source=[^&#]*/, 'utm_source=' + from[1]);
     });
   }
 
   var ua = navigator.userAgent || '';
+  if (/Firefox\/\d/.test(ua) && !/Android|Mobile|Tablet/.test(ua)) {
+    var firefox = 'https://addons.mozilla.org/firefox/addon/trading-strategy-optimizer/';
+    var chromeLinks = document.querySelectorAll('a[href*="chromewebstore.google.com/detail/"]');
+    var also = document.querySelector('.hero .fine a[href^="' + firefox + '"]'); /* "Also for Firefox" becomes "Also for Chrome" */
+    if (also && chromeLinks.length) {
+      also.href = chromeLinks[0].href.replace(/utm_medium=[^&#]*/, 'utm_medium=hero-line');
+      also.textContent = 'Chrome';
+    }
+    Array.prototype.forEach.call(chromeLinks, function (a) {
+      var q = a.search.replace(/([?&])hl=[^&]*(&|$)/, '$1').replace(/[?&]$/, '');
+      a.href = firefox + q;
+      if (/(^| )btn( |$)/.test(a.className)) a.textContent = a.textContent.replace('Chrome', 'Firefox');
+    });
+    var above = document.querySelector('.hero .eyebrow'); /* "Free Chrome extension" over the headline */
+    if (above) above.textContent = above.textContent.replace('Chrome', 'Firefox');
+    return;
+  }
   var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; /* iPad */
   if (!/Android|iPhone|iPad|iPod/.test(ua) && !touchMac) return;
   if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
